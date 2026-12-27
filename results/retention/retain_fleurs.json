@@ -1,0 +1,61 @@
+{
+ "n": 920,
+ "results": {
+  "base (adapters off)": {
+   "cer": 9.13,
+   "wer": 35.36
+  },
+  "pooled-15k r40": {
+   "cer": 13.86,
+   "wer": 49.72
+  },
+  "pooled-3k r40": {
+   "cer": 12.08,
+   "wer": 44.39
+  },
+  "expert ctg": {
+   "cer": 12.61,
+   "wer": 46.23
+  },
+  "expert syl": {
+   "cer": 11.69,
+   "wer": 44.04
+  },
+  "expert hbj": {
+   "cer": 11.47,
+   "wer": 43.1
+  },
+  "expert sdp": {
+   "cer": 13.15,
+   "wer": 48.22
+  },
+  "expert bsl": {
+   "cer": 11.98,
+   "wer": 43.47
+  },
+  "shared+specific ctg": {
+   "cer": 14.01,
+   "wer": 50.11
+  },
+  "shared+specific syl": {
+   "cer": 13.88,
+   "wer": 49.79
+  },
+  "shared+specific hbj": {
+   "cer": 14.09,
+   "wer": 50.35
+  },
+  "shared+specific sdp": {
+   "cer": 14.27,
+   "wer": 51.08
+  },
+  "shared+specific bsl": {
+   "cer": 14.24,
+   "wer": 50.81
+  },
+  "rs12full (cykyy, full FT)": {
+   "cer": 15.69,
+   "wer": 56.47
+  }
+ }
+}

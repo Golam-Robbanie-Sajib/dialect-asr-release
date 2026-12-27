@@ -1,0 +1,240 @@
+{
+ "rows": [
+  {
+   "run": "dm",
+   "seen_system": "base (zero-shot) greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    81.2,
+    97.71
+   ],
+   "unseen_system": "base greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    81.43,
+    96.28
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    81.29,
+    97.14
+   ]
+  },
+  {
+   "run": "dm",
+   "seen_system": "base (zero-shot) + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    72.33,
+    114.11
+   ],
+   "unseen_system": "base pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    62.5,
+    98.05
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    68.46,
+    107.77
+   ]
+  },
+  {
+   "run": "dm",
+   "seen_system": "rs12full greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    38.72,
+    76.71
+   ],
+   "unseen_system": "rs12full greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    33.57,
+    71.57
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    36.69,
+    74.68
+   ]
+  },
+  {
+   "run": "dm",
+   "seen_system": "rs12full + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    35.62,
+    66.1
+   ],
+   "unseen_system": "rs12full pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    31.47,
+    62.79
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    33.99,
+    64.79
+   ]
+  },
+  {
+   "run": "dm",
+   "seen_system": "rs12full + routed dialect LM (LM-only routing)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    35.64,
+    66.13
+   ],
+   "unseen_system": "rs12full pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    31.47,
+    62.79
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    34.0,
+    64.81
+   ]
+  },
+  {
+   "run": "dm",
+   "seen_system": "pool5_15k greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    39.31,
+    76.72
+   ],
+   "unseen_system": "pool5_15k greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.11,
+    75.09
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    38.05,
+    76.08
+   ]
+  },
+  {
+   "run": "dm",
+   "seen_system": "pool5_15k + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.44,
+    70.39
+   ],
+   "unseen_system": "pool5_15k pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    35.39,
+    70.43
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    36.63,
+    70.4
+   ]
+  },
+  {
+   "run": "dm",
+   "seen_system": "pool5_15k + routed dialect LM (LM-only routing)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.33,
+    69.99
+   ],
+   "unseen_system": "pool5_15k pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    35.39,
+    70.43
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    36.56,
+    70.16
+   ]
+  },
+  {
+   "run": "dm",
+   "seen_system": "experts ORACLE greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    38.97,
+    76.12
+   ]
+  },
+  {
+   "run": "dm",
+   "seen_system": "experts LEARNED greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    39.03,
+    76.23
+   ]
+  },
+  {
+   "run": "dm",
+   "seen_system": "experts ORACLE + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.1,
+    69.79
+   ]
+  },
+  {
+   "run": "dm",
+   "seen_system": "experts ORACLE + dialect LM (L2)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.0,
+    68.93
+   ]
+  },
+  {
+   "run": "dm",
+   "seen_system": "experts LEARNED + dialect LM (L2) [full system]",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.2,
+    69.51
+   ]
+  },
+  {
+   "run": "dm",
+   "seen_system": "experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    39.05,
+    76.25
+   ]
+  },
+  {
+   "run": "dm",
+   "seen_system": "experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) + dialect LM (L2)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.22,
+    69.6
+   ]
+  }
+ ],
+ "reference_points": {
+  "BRDialect (BanglaTalk, BLP 2025), Ben-10 train, RegSpeech12 test 12 regions": {
+   "wer": 74.1,
+   "cer": 40.6
+  },
+  "Whisper-medium-Bengali (same table)": {
+   "wer": 84.6,
+   "cer": 56.2
+  },
+  "cykyy/bn-regional-asr-300m model card (RegSpeech12 train, full fine-tune; decoding not stated)": {
+   "wer": 73.5
+  }
+ }
+}

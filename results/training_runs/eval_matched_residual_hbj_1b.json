@@ -1,0 +1,34 @@
+[
+ {
+  "adapter": "adapter_matched_residual_hbj_1b_step_4500.pt",
+  "set": "dev",
+  "n": 94,
+  "cer": 22.87,
+  "wer": 54.81,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_residual_hbj_1b_step_4500.pt",
+  "set": "test_hbj",
+  "n": 113,
+  "cer": 22.69,
+  "wer": 54.82,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_residual_hbj_1b_step_5000.pt",
+  "set": "dev",
+  "n": 94,
+  "cer": 22.91,
+  "wer": 54.92,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_residual_hbj_1b_step_5000.pt",
+  "set": "test_hbj",
+  "n": 113,
+  "cer": 22.7,
+  "wer": 54.8,
+  "empty": 0
+ }
+]

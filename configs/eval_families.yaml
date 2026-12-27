@@ -1,0 +1,42 @@
+# One entry per pass of scripts/11_tune_and_score.py.
+# cache      which cached log-probabilities to read (written by scripts 10, 12 and 13)
+# experts    prefix of the dialect models inside the cache ("" = independent experts, "ss_" = shared + residual)
+# pooled     single models scored next to them
+# frozen     LM weights taken over from an earlier pass (they were tuned on the same dev clips)
+# gate       "ben10" fits the layer-by-layer Ben-10 gate; "cache" uses the two-corpus gate stored by script 12
+ben10_experts:       # Table 3: base, single-corpus rows, independent experts with their own-corpus gate
+  cache: ben10_experts
+  experts: ""
+  pooled: [pool5, pool5_15k]
+  gate: ben10
+ben10_soft:          # Table 3: soft routing and the pooled adapter with routed LMs
+  cache: ben10_residual
+  experts: ""
+  pooled: [pool5_15k, soft, rs12full]
+  gate: cache
+  frozen: {from: ben10_experts, rename: {soft: pool5_15k, rs12full: pool5_15k}}
+ben10_residual:      # Table 3 and Table A1: shared + residual adapters trained on Ben-10
+  cache: ben10_residual
+  experts: "ss_"
+  pooled: [pool5_15k]
+  gate: cache
+  frozen: {from: ben10_experts, expert_settings: true}
+matched_300m:        # Tables 4, 9, 10, A1: data-matched 300M system
+  cache: matched_300m
+  experts: "ss_"
+  pooled: [rs12full, pool5_15k]
+  gate: cache
+  frozen: {from: ben10_experts, expert_settings: true, rename: {rs12full: pool5_15k}}
+matched_1b_cer:      # Tables 4, 9, 10, A1 and Figure 4: 1B system, LM weights tuned for CER
+  cache: matched_1b
+  experts: "ss_"
+  pooled: [rs12full, pool5_15k]
+  gate: cache
+  frozen: {from: ben10_experts, only: [base]}
+matched_1b_wer:      # the same system with LM weights tuned for WER
+  cache: matched_1b
+  experts: "ss_"
+  pooled: [rs12full, pool5_15k]
+  gate: cache
+  tune_on: wer
+  frozen: {from: ben10_experts, only: [base]}

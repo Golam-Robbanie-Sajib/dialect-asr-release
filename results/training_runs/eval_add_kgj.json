@@ -1,0 +1,18 @@
+[
+ {
+  "adapter": "adapter_add_kgj_step_1000.pt",
+  "set": "dev",
+  "n": 163,
+  "cer": 41.0,
+  "wer": 81.66,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_add_kgj_step_1000.pt",
+  "set": "test_kgj",
+  "n": 205,
+  "cer": 49.22,
+  "wer": 88.85,
+  "empty": 0
+ }
+]

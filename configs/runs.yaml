@@ -1,0 +1,71 @@
+# Every training run behind the paper. `python training/train.py --run NAME` trains one of them.
+# data      prepared dataset under work/data (scripts 01 to 03)
+# shared    adapter of an earlier run that stays frozen underneath (shared + residual runs)
+# init      adapter of an earlier run that training starts from
+# tests     test splits scored greedily after training
+defaults:
+  backbone: omniASR_CTC_300M_v2
+  rank: 8
+  steps: 1000
+  validate_every: 200
+  seed: 42
+  shared: null
+  init: null
+  batch_size: 4            # with gradient accumulation, the effective batch is 32 clips in every run
+  grad_accumulation: 8
+  max_num_elements: 962000
+
+runs:
+  # --- trained on Ben-10 only -------------------------------------------------------------------------------------
+  # expert_ctg: steps 2500 and 3000 tie on dev WER (78.41); the paper's tables use step 2500
+  expert_ctg: {data: ben10-ctg, steps: 3000, validate_every: 500, tests: [ctg], use_step: 2500}
+  expert_syl: {data: ben10-syl, steps: 3000, validate_every: 500, tests: [syl]}
+  expert_hbj: {data: ben10-hbj, steps: 3000, validate_every: 500, tests: [hbj]}
+  expert_sdp: {data: ben10-sdp, steps: 3000, validate_every: 500, tests: [sdp]}
+  expert_bsl: {data: ben10-bsl, steps: 3000, validate_every: 500, tests: [bsl]}
+  pool_3k:  {data: ben10-pool5, rank: 40, steps: 3000, validate_every: 500, tests: [ctg, syl, hbj, sdp, bsl]}
+  pool_15k: {data: ben10-pool5, rank: 40, steps: 15000, validate_every: 500, tests: [ctg, syl, hbj, sdp, bsl]}
+  residual_ctg: {data: ben10-ctg, shared: pool_15k, tests: [ctg]}
+  residual_syl: {data: ben10-syl, shared: pool_15k, tests: [syl]}
+  residual_hbj: {data: ben10-hbj, shared: pool_15k, tests: [hbj]}
+  residual_sdp: {data: ben10-sdp, shared: pool_15k, tests: [sdp]}
+  residual_bsl: {data: ben10-bsl, shared: pool_15k, tests: [bsl]}
+
+  # --- trained on Ben-10 + RegSpeech12 train ("data-matched"), 300M ------------------------------------------------
+  matched_pool: {data: matched-pool5, rank: 40, steps: 5000, validate_every: 500, init: pool_15k, tests: [ctg, syl, hbj, sdp, bsl]}
+  matched_residual_ctg: {data: matched-ctg, shared: matched_pool, tests: [ctg]}
+  matched_residual_syl: {data: matched-syl, shared: matched_pool, tests: [syl]}
+  matched_residual_hbj: {data: matched-hbj, shared: matched_pool, tests: [hbj]}
+  matched_residual_sdp: {data: matched-sdp, shared: matched_pool, tests: [sdp]}
+  matched_residual_bsl: {data: matched-bsl, shared: matched_pool, tests: [bsl]}
+
+  # second seed of the residual adapters
+  residual_ctg_seed7: {data: ben10-ctg, shared: pool_15k, seed: 7, tests: [ctg]}
+  residual_syl_seed7: {data: ben10-syl, shared: pool_15k, seed: 7, tests: [syl]}
+  residual_hbj_seed7: {data: ben10-hbj, shared: pool_15k, seed: 7, tests: [hbj]}
+  residual_sdp_seed7: {data: ben10-sdp, shared: pool_15k, seed: 7, tests: [sdp]}
+  residual_bsl_seed7: {data: ben10-bsl, shared: pool_15k, seed: 7, tests: [bsl]}
+  matched_residual_ctg_seed7: {data: matched-ctg, shared: matched_pool, seed: 7, tests: [ctg]}
+  matched_residual_syl_seed7: {data: matched-syl, shared: matched_pool, seed: 7, tests: [syl]}
+  matched_residual_hbj_seed7: {data: matched-hbj, shared: matched_pool, seed: 7, tests: [hbj]}
+  matched_residual_sdp_seed7: {data: matched-sdp, shared: matched_pool, seed: 7, tests: [sdp]}
+  matched_residual_bsl_seed7: {data: matched-bsl, shared: matched_pool, seed: 7, tests: [bsl]}
+
+  # rank of the residual adapter
+  matched_residual_ctg_r4: {data: matched-ctg, shared: matched_pool, rank: 4, tests: [ctg]}
+  matched_residual_ctg_r16: {data: matched-ctg, shared: matched_pool, rank: 16, tests: [ctg]}
+  matched_residual_syl_r4: {data: matched-syl, shared: matched_pool, rank: 4, tests: [syl]}
+  matched_residual_syl_r16: {data: matched-syl, shared: matched_pool, rank: 16, tests: [syl]}
+
+  # --- 1B encoder --------------------------------------------------------------------------------------------------
+  matched_pool_1b: &onebee {data: matched-pool5, backbone: omniASR_CTC_1B_v2, rank: 40, steps: 5000, validate_every: 500,
+                            batch_size: 2, grad_accumulation: 16, max_num_elements: 481000, tests: [ctg, syl, hbj, sdp, bsl]}
+  matched_residual_ctg_1b: {<<: *onebee, data: matched-ctg, rank: 8, shared: matched_pool_1b, tests: [ctg]}
+  matched_residual_syl_1b: {<<: *onebee, data: matched-syl, rank: 8, shared: matched_pool_1b, tests: [syl]}
+  matched_residual_hbj_1b: {<<: *onebee, data: matched-hbj, rank: 8, shared: matched_pool_1b, tests: [hbj]}
+  matched_residual_sdp_1b: {<<: *onebee, data: matched-sdp, rank: 8, shared: matched_pool_1b, tests: [sdp]}
+  matched_residual_bsl_1b: {<<: *onebee, data: matched-bsl, rank: 8, shared: matched_pool_1b, tests: [bsl]}
+
+  # --- adding a new dialect (Kishoreganj) ---------------------------------------------------------------------------
+  add_kgj: {data: add-kgj, shared: pool_15k, tests: [kgj]}
+  continue_kgj: {data: add-kgj, rank: 40, init: pool_15k, tests: [ctg, syl, hbj, sdp, bsl, kgj]}

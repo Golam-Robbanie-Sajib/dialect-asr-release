@@ -1,0 +1,18 @@
+[
+ {
+  "adapter": "adapter_expert_sdp_step_3000.pt",
+  "set": "dev",
+  "n": 104,
+  "cer": 31.19,
+  "wer": 72.83,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_expert_sdp_step_3000.pt",
+  "set": "test_sdp",
+  "n": 130,
+  "cer": 43.21,
+  "wer": 83.81,
+  "empty": 0
+ }
+]

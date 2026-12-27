@@ -1,0 +1,10 @@
+ctg: RegSpeech12 test 175 vs Ben-10 train 1266 -> same text 0, same recording 0
+ctg: RegSpeech12 test 175 vs Ben-10 dev 140 -> same text 0, same recording 0
+syl: RegSpeech12 test 762 vs Ben-10 train 2613 -> same text 0, same recording 0
+syl: RegSpeech12 test 762 vs Ben-10 dev 290 -> same text 0, same recording 0
+hbj: RegSpeech12 test 113 vs Ben-10 train 846 -> same text 0, same recording 0
+hbj: RegSpeech12 test 113 vs Ben-10 dev 94 -> same text 0, same recording 0
+sdp: RegSpeech12 test 130 vs Ben-10 train 945 -> same text 0, same recording 0
+sdp: RegSpeech12 test 130 vs Ben-10 dev 104 -> same text 0, same recording 0
+bsl: RegSpeech12 test 101 vs Ben-10 train 717 -> same text 0, same recording 0
+bsl: RegSpeech12 test 101 vs Ben-10 dev 79 -> same text 0, same recording 0

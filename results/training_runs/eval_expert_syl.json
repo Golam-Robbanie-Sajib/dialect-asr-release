@@ -1,0 +1,18 @@
+[
+ {
+  "adapter": "adapter_expert_syl_step_3000.pt",
+  "set": "dev",
+  "n": 290,
+  "cer": 33.99,
+  "wer": 72.93,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_expert_syl_step_3000.pt",
+  "set": "test_syl",
+  "n": 762,
+  "cer": 43.18,
+  "wer": 81.69,
+  "empty": 0
+ }
+]

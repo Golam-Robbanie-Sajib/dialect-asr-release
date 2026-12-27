@@ -1,0 +1,34 @@
+[
+ {
+  "adapter": "adapter_matched_residual_bsl_1b_step_4500.pt",
+  "set": "dev",
+  "n": 79,
+  "cer": 36.4,
+  "wer": 70.09,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_residual_bsl_1b_step_4500.pt",
+  "set": "test_bsl",
+  "n": 101,
+  "cer": 32.36,
+  "wer": 65.86,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_residual_bsl_1b_step_5000.pt",
+  "set": "dev",
+  "n": 79,
+  "cer": 36.61,
+  "wer": 70.41,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_residual_bsl_1b_step_5000.pt",
+  "set": "test_bsl",
+  "n": 101,
+  "cer": 32.37,
+  "wer": 65.98,
+  "empty": 0
+ }
+]

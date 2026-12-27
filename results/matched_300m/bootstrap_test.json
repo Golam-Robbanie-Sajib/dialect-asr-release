@@ -1,0 +1,530 @@
+[
+ {
+  "A": "experts ORACLE greedy",
+  "B": "base (zero-shot) greedy",
+  "scope": "ctg",
+  "dCER_lo": -20.87,
+  "dCER_hi": -17.8,
+  "p_A_not_better": 0.0
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "base (zero-shot) greedy",
+  "scope": "syl",
+  "dCER_lo": -44.65,
+  "dCER_hi": -40.92,
+  "p_A_not_better": 0.0
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "base (zero-shot) greedy",
+  "scope": "hbj",
+  "dCER_lo": -71.39,
+  "dCER_hi": -63.39,
+  "p_A_not_better": 0.0
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "base (zero-shot) greedy",
+  "scope": "sdp",
+  "dCER_lo": -53.3,
+  "dCER_hi": -48.45,
+  "p_A_not_better": 0.0
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "base (zero-shot) greedy",
+  "scope": "bsl",
+  "dCER_lo": -41.17,
+  "dCER_hi": -34.17,
+  "p_A_not_better": 0.0
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "base (zero-shot) greedy",
+  "scope": "all",
+  "dCER_lo": -43.52,
+  "dCER_hi": -40.87,
+  "p_A_not_better": 0.0
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "rs12full greedy",
+  "scope": "ctg",
+  "dCER_lo": 0.01,
+  "dCER_hi": 1.31,
+  "p_A_not_better": 0.976
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "rs12full greedy",
+  "scope": "syl",
+  "dCER_lo": -0.37,
+  "dCER_hi": 0.46,
+  "p_A_not_better": 0.582
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "rs12full greedy",
+  "scope": "hbj",
+  "dCER_lo": -0.65,
+  "dCER_hi": 1.27,
+  "p_A_not_better": 0.763
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "rs12full greedy",
+  "scope": "sdp",
+  "dCER_lo": 0.19,
+  "dCER_hi": 1.92,
+  "p_A_not_better": 0.9885
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "rs12full greedy",
+  "scope": "bsl",
+  "dCER_lo": -0.74,
+  "dCER_hi": 0.94,
+  "p_A_not_better": 0.5615
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "rs12full greedy",
+  "scope": "all",
+  "dCER_lo": -0.05,
+  "dCER_hi": 0.54,
+  "p_A_not_better": 0.951
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "pool5_15k greedy",
+  "scope": "ctg",
+  "dCER_lo": -0.66,
+  "dCER_hi": -0.24,
+  "p_A_not_better": 0.0
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "pool5_15k greedy",
+  "scope": "syl",
+  "dCER_lo": -0.14,
+  "dCER_hi": 0.0,
+  "p_A_not_better": 0.033
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "pool5_15k greedy",
+  "scope": "hbj",
+  "dCER_lo": -0.61,
+  "dCER_hi": 0.15,
+  "p_A_not_better": 0.1025
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "pool5_15k greedy",
+  "scope": "sdp",
+  "dCER_lo": -1.34,
+  "dCER_hi": -0.59,
+  "p_A_not_better": 0.0
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "pool5_15k greedy",
+  "scope": "bsl",
+  "dCER_lo": -1.6,
+  "dCER_hi": -0.91,
+  "p_A_not_better": 0.0
+ },
+ {
+  "A": "experts ORACLE greedy",
+  "B": "pool5_15k greedy",
+  "scope": "all",
+  "dCER_lo": -0.41,
+  "dCER_hi": -0.26,
+  "p_A_not_better": 0.0
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "rs12full + pooled LM (L1)",
+  "scope": "ctg",
+  "dCER_lo": 0.53,
+  "dCER_hi": 2.2,
+  "p_A_not_better": 0.999
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "rs12full + pooled LM (L1)",
+  "scope": "syl",
+  "dCER_lo": 1.14,
+  "dCER_hi": 2.05,
+  "p_A_not_better": 1.0
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "rs12full + pooled LM (L1)",
+  "scope": "hbj",
+  "dCER_lo": 1.47,
+  "dCER_hi": 3.63,
+  "p_A_not_better": 1.0
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "rs12full + pooled LM (L1)",
+  "scope": "sdp",
+  "dCER_lo": 0.59,
+  "dCER_hi": 2.88,
+  "p_A_not_better": 0.999
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "rs12full + pooled LM (L1)",
+  "scope": "bsl",
+  "dCER_lo": -0.23,
+  "dCER_hi": 1.49,
+  "p_A_not_better": 0.9225
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "rs12full + pooled LM (L1)",
+  "scope": "all",
+  "dCER_lo": 1.24,
+  "dCER_hi": 1.91,
+  "p_A_not_better": 1.0
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "pool5_15k + pooled LM (L1)",
+  "scope": "ctg",
+  "dCER_lo": -0.93,
+  "dCER_hi": -0.17,
+  "p_A_not_better": 0.003
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "pool5_15k + pooled LM (L1)",
+  "scope": "syl",
+  "dCER_lo": -0.21,
+  "dCER_hi": 0.12,
+  "p_A_not_better": 0.331
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "pool5_15k + pooled LM (L1)",
+  "scope": "hbj",
+  "dCER_lo": 0.14,
+  "dCER_hi": 1.47,
+  "p_A_not_better": 0.9915
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "pool5_15k + pooled LM (L1)",
+  "scope": "sdp",
+  "dCER_lo": -1.17,
+  "dCER_hi": 0.2,
+  "p_A_not_better": 0.083
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "pool5_15k + pooled LM (L1)",
+  "scope": "bsl",
+  "dCER_lo": -2.22,
+  "dCER_hi": -1.27,
+  "p_A_not_better": 0.0
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "pool5_15k + pooled LM (L1)",
+  "scope": "all",
+  "dCER_lo": -0.39,
+  "dCER_hi": -0.09,
+  "p_A_not_better": 0.0005
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "rs12full + routed dialect LM (LM-only routing)",
+  "scope": "ctg",
+  "dCER_lo": 0.62,
+  "dCER_hi": 2.3,
+  "p_A_not_better": 1.0
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "rs12full + routed dialect LM (LM-only routing)",
+  "scope": "syl",
+  "dCER_lo": 1.07,
+  "dCER_hi": 1.98,
+  "p_A_not_better": 1.0
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "rs12full + routed dialect LM (LM-only routing)",
+  "scope": "hbj",
+  "dCER_lo": 0.95,
+  "dCER_hi": 3.09,
+  "p_A_not_better": 1.0
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "rs12full + routed dialect LM (LM-only routing)",
+  "scope": "sdp",
+  "dCER_lo": 0.89,
+  "dCER_hi": 2.9,
+  "p_A_not_better": 1.0
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "rs12full + routed dialect LM (LM-only routing)",
+  "scope": "bsl",
+  "dCER_lo": 0.37,
+  "dCER_hi": 1.95,
+  "p_A_not_better": 0.997
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "rs12full + routed dialect LM (LM-only routing)",
+  "scope": "all",
+  "dCER_lo": 1.23,
+  "dCER_hi": 1.89,
+  "p_A_not_better": 1.0
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "pool5_15k + routed dialect LM (LM-only routing)",
+  "scope": "ctg",
+  "dCER_lo": -0.41,
+  "dCER_hi": 0.14,
+  "p_A_not_better": 0.1755
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "pool5_15k + routed dialect LM (LM-only routing)",
+  "scope": "syl",
+  "dCER_lo": -0.18,
+  "dCER_hi": 0.06,
+  "p_A_not_better": 0.166
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "pool5_15k + routed dialect LM (LM-only routing)",
+  "scope": "hbj",
+  "dCER_lo": -0.4,
+  "dCER_hi": 0.68,
+  "p_A_not_better": 0.7335
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "pool5_15k + routed dialect LM (LM-only routing)",
+  "scope": "sdp",
+  "dCER_lo": -0.64,
+  "dCER_hi": 0.29,
+  "p_A_not_better": 0.2425
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "pool5_15k + routed dialect LM (LM-only routing)",
+  "scope": "bsl",
+  "dCER_lo": -1.23,
+  "dCER_hi": -0.33,
+  "p_A_not_better": 0.0005
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "pool5_15k + routed dialect LM (LM-only routing)",
+  "scope": "all",
+  "dCER_lo": -0.24,
+  "dCER_hi": -0.02,
+  "p_A_not_better": 0.011
+ },
+ {
+  "A": "experts ORACLE + dialect LM (L2)",
+  "B": "experts ORACLE + pooled LM (L1)",
+  "scope": "ctg",
+  "dCER_lo": -0.58,
+  "dCER_hi": 0.07,
+  "p_A_not_better": 0.0605
+ },
+ {
+  "A": "experts ORACLE + dialect LM (L2)",
+  "B": "experts ORACLE + pooled LM (L1)",
+  "scope": "syl",
+  "dCER_lo": -0.27,
+  "dCER_hi": 0.01,
+  "p_A_not_better": 0.03
+ },
+ {
+  "A": "experts ORACLE + dialect LM (L2)",
+  "B": "experts ORACLE + pooled LM (L1)",
+  "scope": "hbj",
+  "dCER_lo": 0.05,
+  "dCER_hi": 1.04,
+  "p_A_not_better": 0.9845
+ },
+ {
+  "A": "experts ORACLE + dialect LM (L2)",
+  "B": "experts ORACLE + pooled LM (L1)",
+  "scope": "sdp",
+  "dCER_lo": -0.92,
+  "dCER_hi": 0.41,
+  "p_A_not_better": 0.246
+ },
+ {
+  "A": "experts ORACLE + dialect LM (L2)",
+  "B": "experts ORACLE + pooled LM (L1)",
+  "scope": "bsl",
+  "dCER_lo": -0.62,
+  "dCER_hi": 0.23,
+  "p_A_not_better": 0.171
+ },
+ {
+  "A": "experts ORACLE + dialect LM (L2)",
+  "B": "experts ORACLE + pooled LM (L1)",
+  "scope": "all",
+  "dCER_lo": -0.23,
+  "dCER_hi": 0.02,
+  "p_A_not_better": 0.0555
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "experts ORACLE + dialect LM (L2)",
+  "scope": "ctg",
+  "dCER_lo": 0.0,
+  "dCER_hi": 0.12,
+  "p_A_not_better": 1.0
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "experts ORACLE + dialect LM (L2)",
+  "scope": "syl",
+  "dCER_lo": 0.03,
+  "dCER_hi": 0.22,
+  "p_A_not_better": 0.995
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "experts ORACLE + dialect LM (L2)",
+  "scope": "hbj",
+  "dCER_lo": -0.15,
+  "dCER_hi": 0.96,
+  "p_A_not_better": 0.9275
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "experts ORACLE + dialect LM (L2)",
+  "scope": "sdp",
+  "dCER_lo": 0.49,
+  "dCER_hi": 1.4,
+  "p_A_not_better": 1.0
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "experts ORACLE + dialect LM (L2)",
+  "scope": "bsl",
+  "dCER_lo": -0.1,
+  "dCER_hi": 0.04,
+  "p_A_not_better": 0.3975
+ },
+ {
+  "A": "experts LEARNED + dialect LM (L2) [full system]",
+  "B": "experts ORACLE + dialect LM (L2)",
+  "scope": "all",
+  "dCER_lo": 0.12,
+  "dCER_hi": 0.29,
+  "p_A_not_better": 1.0
+ },
+ {
+  "A": "experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) + dialect LM (L2)",
+  "B": "experts LEARNED + dialect LM (L2) [full system]",
+  "scope": "ctg",
+  "dCER_lo": -0.02,
+  "dCER_hi": 0.0,
+  "p_A_not_better": 0.3595
+ },
+ {
+  "A": "experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) + dialect LM (L2)",
+  "B": "experts LEARNED + dialect LM (L2) [full system]",
+  "scope": "syl",
+  "dCER_lo": -0.01,
+  "dCER_hi": 0.12,
+  "p_A_not_better": 0.938
+ },
+ {
+  "A": "experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) + dialect LM (L2)",
+  "B": "experts LEARNED + dialect LM (L2) [full system]",
+  "scope": "hbj",
+  "dCER_lo": -0.29,
+  "dCER_hi": 0.15,
+  "p_A_not_better": 0.282
+ },
+ {
+  "A": "experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) + dialect LM (L2)",
+  "B": "experts LEARNED + dialect LM (L2) [full system]",
+  "scope": "sdp",
+  "dCER_lo": -0.29,
+  "dCER_hi": 0.25,
+  "p_A_not_better": 0.4325
+ },
+ {
+  "A": "experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) + dialect LM (L2)",
+  "B": "experts LEARNED + dialect LM (L2) [full system]",
+  "scope": "bsl",
+  "dCER_lo": 0.0,
+  "dCER_hi": 0.07,
+  "p_A_not_better": 1.0
+ },
+ {
+  "A": "experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) + dialect LM (L2)",
+  "B": "experts LEARNED + dialect LM (L2) [full system]",
+  "scope": "all",
+  "dCER_lo": -0.03,
+  "dCER_hi": 0.08,
+  "p_A_not_better": 0.8365
+ },
+ {
+  "A": "experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) + dialect LM (L2)",
+  "B": "pool5_15k + routed dialect LM (LM-only routing)",
+  "scope": "ctg",
+  "dCER_lo": -0.41,
+  "dCER_hi": 0.12,
+  "p_A_not_better": 0.163
+ },
+ {
+  "A": "experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) + dialect LM (L2)",
+  "B": "pool5_15k + routed dialect LM (LM-only routing)",
+  "scope": "syl",
+  "dCER_lo": -0.11,
+  "dCER_hi": 0.09,
+  "p_A_not_better": 0.4275
+ },
+ {
+  "A": "experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) + dialect LM (L2)",
+  "B": "pool5_15k + routed dialect LM (LM-only routing)",
+  "scope": "hbj",
+  "dCER_lo": -0.42,
+  "dCER_hi": 0.55,
+  "p_A_not_better": 0.66
+ },
+ {
+  "A": "experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) + dialect LM (L2)",
+  "B": "pool5_15k + routed dialect LM (LM-only routing)",
+  "scope": "sdp",
+  "dCER_lo": -0.58,
+  "dCER_hi": 0.17,
+  "p_A_not_better": 0.1605
+ },
+ {
+  "A": "experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) + dialect LM (L2)",
+  "B": "pool5_15k + routed dialect LM (LM-only routing)",
+  "scope": "bsl",
+  "dCER_lo": -1.21,
+  "dCER_hi": -0.31,
+  "p_A_not_better": 0.0005
+ },
+ {
+  "A": "experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) + dialect LM (L2)",
+  "B": "pool5_15k + routed dialect LM (LM-only routing)",
+  "scope": "all",
+  "dCER_lo": -0.2,
+  "dCER_hi": -0.01,
+  "p_A_not_better": 0.0185
+ }
+]

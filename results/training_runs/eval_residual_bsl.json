@@ -1,0 +1,18 @@
+[
+ {
+  "adapter": "adapter_residual_bsl_step_1000.pt",
+  "set": "dev",
+  "n": 79,
+  "cer": 40.36,
+  "wer": 77.01,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_residual_bsl_step_1000.pt",
+  "set": "test_bsl",
+  "n": 101,
+  "cer": 35.81,
+  "wer": 72.94,
+  "empty": 0
+ }
+]

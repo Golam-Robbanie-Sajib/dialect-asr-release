@@ -1,0 +1,18 @@
+[
+ {
+  "adapter": "adapter_expert_bsl_step_3000.pt",
+  "set": "dev",
+  "n": 79,
+  "cer": 43.46,
+  "wer": 80.27,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_expert_bsl_step_3000.pt",
+  "set": "test_bsl",
+  "n": 101,
+  "cer": 37.4,
+  "wer": 75.33,
+  "empty": 0
+ }
+]

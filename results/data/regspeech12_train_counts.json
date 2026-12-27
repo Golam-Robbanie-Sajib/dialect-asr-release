@@ -1,0 +1,28 @@
+{
+ "ctg": {
+  "available": 1405,
+  "kept": 1280,
+  "held_text_overlap": 125
+ },
+ "syl": {
+  "available": 6100,
+  "kept": 5831,
+  "held_text_overlap": 267,
+  "under_1s": 2
+ },
+ "hbj": {
+  "available": 936,
+  "kept": 842,
+  "held_text_overlap": 94
+ },
+ "sdp": {
+  "available": 1048,
+  "kept": 953,
+  "held_text_overlap": 95
+ },
+ "bsl": {
+  "available": 804,
+  "held_text_overlap": 74,
+  "kept": 730
+ }
+}

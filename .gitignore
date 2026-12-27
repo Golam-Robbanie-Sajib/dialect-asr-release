@@ -1,0 +1,13 @@
+work/
+__pycache__/
+*.pyc
+*.pt
+*.pkl
+*.npz
+*.arpa
+*.bin
+*.wav
+*.parquet
+*_hyps.jsonl
+kaggle.json
+.env

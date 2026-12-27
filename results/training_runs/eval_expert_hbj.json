@@ -1,0 +1,18 @@
+[
+ {
+  "adapter": "adapter_expert_hbj_step_3000.pt",
+  "set": "dev",
+  "n": 94,
+  "cer": 28.15,
+  "wer": 66.95,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_expert_hbj_step_3000.pt",
+  "set": "test_hbj",
+  "n": 113,
+  "cer": 27.55,
+  "wer": 66.28,
+  "empty": 0
+ }
+]

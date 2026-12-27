@@ -1,0 +1,18 @@
+[
+ {
+  "adapter": "adapter_matched_residual_sdp_1b_step_5000.pt",
+  "set": "dev",
+  "n": 104,
+  "cer": 25.93,
+  "wer": 61.86,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_residual_sdp_1b_step_5000.pt",
+  "set": "test_sdp",
+  "n": 130,
+  "cer": 38.37,
+  "wer": 75.44,
+  "empty": 0
+ }
+]

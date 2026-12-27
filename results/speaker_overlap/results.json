@@ -1,0 +1,1534 @@
+{
+ "n_train": {
+  "ctg": 2546,
+  "syl": 8444,
+  "hbj": 1688,
+  "sdp": 1898,
+  "bsl": 1447
+ },
+ "threshold_max_stat": {
+  "0.005": 0.7317841649055481,
+  "0.01": 0.7173803448677063,
+  "0.05": 0.6754335165023804
+ },
+ "same_speaker_halves": {
+  "median": 0.6747339963912964,
+  "p05": 0.29810622334480286,
+  "recall_at_thr": {
+   "0.005": 0.3239656518345043,
+   "0.01": 0.37158469945355194,
+   "0.05": 0.49882903981264637
+  }
+ },
+ "diff_speaker_pairs": {
+  "median": 0.18444551527500153,
+  "p99": 0.5046426057815552
+ },
+ "best_same_region_match": {
+  "ctg": {
+   "median": 0.7004895210266113,
+   "max": 0.9074718356132507
+  },
+  "syl": {
+   "median": 0.6784838438034058,
+   "max": 0.8765850067138672
+  },
+  "hbj": {
+   "median": 0.7266790270805359,
+   "max": 0.8852963447570801
+  },
+  "sdp": {
+   "median": 0.7121435403823853,
+   "max": 0.8588343262672424
+  },
+  "bsl": {
+   "median": 0.70084148645401,
+   "max": 0.8038392663002014
+  }
+ },
+ "flagged": {
+  "0.005": {
+   "ctg": 42,
+   "syl": 137,
+   "hbj": 56,
+   "sdp": 51,
+   "bsl": 38,
+   "all": 324
+  },
+  "0.01": {
+   "ctg": 57,
+   "syl": 194,
+   "hbj": 62,
+   "sdp": 60,
+   "bsl": 44,
+   "all": 417
+  },
+  "0.05": {
+   "ctg": 128,
+   "syl": 401,
+   "hbj": 65,
+   "sdp": 86,
+   "bsl": 62,
+   "all": 742
+  }
+ },
+ "rescored": {
+  "ben10_experts | base (zero-shot) greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    81.7,
+    97.71,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    79.75,
+    97.38,
+    957
+   ],
+   "unseen_fpr0.01": [
+    79.03,
+    97.16,
+    864
+   ],
+   "unseen_fpr0.05": [
+    75.32,
+    96.11,
+    539
+   ]
+  },
+  "ben10_experts | base (zero-shot) + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    73.28,
+    114.11,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    71.91,
+    114.86,
+    957
+   ],
+   "unseen_fpr0.01": [
+    71.33,
+    114.58,
+    864
+   ],
+   "unseen_fpr0.05": [
+    66.09,
+    111.48,
+    539
+   ]
+  },
+  "ben10_experts | pool5 greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    41.83,
+    81.29,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    41.51,
+    81.03,
+    957
+   ],
+   "unseen_fpr0.01": [
+    41.07,
+    80.37,
+    864
+   ],
+   "unseen_fpr0.05": [
+    36.81,
+    75.94,
+    539
+   ]
+  },
+  "ben10_experts | pool5 + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    39.07,
+    72.52,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    38.84,
+    72.51,
+    957
+   ],
+   "unseen_fpr0.01": [
+    38.42,
+    71.91,
+    864
+   ],
+   "unseen_fpr0.05": [
+    34.11,
+    66.97,
+    539
+   ]
+  },
+  "ben10_experts | pool5 + routed dialect LM (LM-only routing)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    40.97,
+    78.11,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    41.09,
+    78.96,
+    957
+   ],
+   "unseen_fpr0.01": [
+    40.7,
+    78.52,
+    864
+   ],
+   "unseen_fpr0.05": [
+    36.8,
+    74.94,
+    539
+   ]
+  },
+  "ben10_experts | pool5_15k greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    39.88,
+    77.77,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    39.59,
+    77.48,
+    957
+   ],
+   "unseen_fpr0.01": [
+    39.13,
+    76.92,
+    864
+   ],
+   "unseen_fpr0.05": [
+    34.84,
+    72.24,
+    539
+   ]
+  },
+  "ben10_experts | pool5_15k + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    37.79,
+    71.16,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    37.57,
+    71.24,
+    957
+   ],
+   "unseen_fpr0.01": [
+    37.09,
+    70.51,
+    864
+   ],
+   "unseen_fpr0.05": [
+    32.61,
+    65.01,
+    539
+   ]
+  },
+  "ben10_experts | pool5_15k + routed dialect LM (LM-only routing)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    39.37,
+    76.4,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    39.35,
+    77.16,
+    957
+   ],
+   "unseen_fpr0.01": [
+    38.83,
+    76.44,
+    864
+   ],
+   "unseen_fpr0.05": [
+    34.51,
+    71.56,
+    539
+   ]
+  },
+  "ben10_experts | experts ORACLE greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    41.34,
+    80.75,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    41.08,
+    80.59,
+    957
+   ],
+   "unseen_fpr0.01": [
+    40.65,
+    79.98,
+    864
+   ],
+   "unseen_fpr0.05": [
+    36.3,
+    75.33,
+    539
+   ]
+  },
+  "ben10_experts | experts LEARNED greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    44.71,
+    85.42,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    44.58,
+    85.62,
+    957
+   ],
+   "unseen_fpr0.01": [
+    44.1,
+    85.12,
+    864
+   ],
+   "unseen_fpr0.05": [
+    39.63,
+    81.44,
+    539
+   ]
+  },
+  "ben10_experts | experts ORACLE + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    38.23,
+    72.34,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    38.07,
+    72.53,
+    957
+   ],
+   "unseen_fpr0.01": [
+    37.65,
+    71.84,
+    864
+   ],
+   "unseen_fpr0.05": [
+    33.28,
+    66.56,
+    539
+   ]
+  },
+  "ben10_experts | experts ORACLE + dialect LM (L2)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    38.21,
+    71.6,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    38.02,
+    71.7,
+    957
+   ],
+   "unseen_fpr0.01": [
+    37.62,
+    71.09,
+    864
+   ],
+   "unseen_fpr0.05": [
+    33.21,
+    65.91,
+    539
+   ]
+  },
+  "ben10_experts | experts LEARNED + dialect LM (L2) [full system]": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    43.21,
+    81.91,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    43.31,
+    82.93,
+    957
+   ],
+   "unseen_fpr0.01": [
+    42.86,
+    82.44,
+    864
+   ],
+   "unseen_fpr0.05": [
+    38.5,
+    78.75,
+    539
+   ]
+  },
+  "ben10_experts | experts CONFIDENCE-GATED (tau=1.01, fallback pool5_15k) greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    39.88,
+    77.77,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    39.59,
+    77.48,
+    957
+   ],
+   "unseen_fpr0.01": [
+    39.13,
+    76.92,
+    864
+   ],
+   "unseen_fpr0.05": [
+    34.84,
+    72.24,
+    539
+   ]
+  },
+  "ben10_experts | experts CONFIDENCE-GATED (tau=1.01, fallback pool5_15k) + dialect LM (L2)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    39.37,
+    76.4,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    39.35,
+    77.16,
+    957
+   ],
+   "unseen_fpr0.01": [
+    38.83,
+    76.44,
+    864
+   ],
+   "unseen_fpr0.05": [
+    34.51,
+    71.56,
+    539
+   ]
+  },
+  "ben10_residual | base (zero-shot) greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    81.7,
+    97.71,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    79.75,
+    97.38,
+    957
+   ],
+   "unseen_fpr0.01": [
+    79.03,
+    97.16,
+    864
+   ],
+   "unseen_fpr0.05": [
+    75.32,
+    96.11,
+    539
+   ]
+  },
+  "ben10_residual | base (zero-shot) + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    73.28,
+    114.11,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    71.91,
+    114.86,
+    957
+   ],
+   "unseen_fpr0.01": [
+    71.33,
+    114.58,
+    864
+   ],
+   "unseen_fpr0.05": [
+    66.09,
+    111.48,
+    539
+   ]
+  },
+  "ben10_residual | pool5_15k greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    39.88,
+    77.77,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    39.59,
+    77.48,
+    957
+   ],
+   "unseen_fpr0.01": [
+    39.13,
+    76.92,
+    864
+   ],
+   "unseen_fpr0.05": [
+    34.84,
+    72.24,
+    539
+   ]
+  },
+  "ben10_residual | pool5_15k + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    37.79,
+    71.16,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    37.57,
+    71.24,
+    957
+   ],
+   "unseen_fpr0.01": [
+    37.09,
+    70.51,
+    864
+   ],
+   "unseen_fpr0.05": [
+    32.61,
+    65.01,
+    539
+   ]
+  },
+  "ben10_residual | pool5_15k + routed dialect LM (LM-only routing)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    37.68,
+    70.5,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    37.46,
+    70.59,
+    957
+   ],
+   "unseen_fpr0.01": [
+    36.96,
+    69.87,
+    864
+   ],
+   "unseen_fpr0.05": [
+    32.56,
+    64.68,
+    539
+   ]
+  },
+  "ben10_residual | experts ORACLE greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    39.54,
+    77.26,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    39.39,
+    77.2,
+    957
+   ],
+   "unseen_fpr0.01": [
+    38.93,
+    76.62,
+    864
+   ],
+   "unseen_fpr0.05": [
+    34.66,
+    71.95,
+    539
+   ]
+  },
+  "ben10_residual | experts LEARNED greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    39.6,
+    77.39,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    39.46,
+    77.33,
+    957
+   ],
+   "unseen_fpr0.01": [
+    39.01,
+    76.76,
+    864
+   ],
+   "unseen_fpr0.05": [
+    34.73,
+    72.06,
+    539
+   ]
+  },
+  "ben10_residual | experts ORACLE + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    37.48,
+    70.79,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    37.35,
+    70.99,
+    957
+   ],
+   "unseen_fpr0.01": [
+    36.84,
+    70.22,
+    864
+   ],
+   "unseen_fpr0.05": [
+    32.34,
+    64.6,
+    539
+   ]
+  },
+  "ben10_residual | experts ORACLE + dialect LM (L2)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    37.47,
+    69.92,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    37.32,
+    70.01,
+    957
+   ],
+   "unseen_fpr0.01": [
+    36.83,
+    69.27,
+    864
+   ],
+   "unseen_fpr0.05": [
+    32.38,
+    63.85,
+    539
+   ]
+  },
+  "ben10_residual | experts LEARNED + dialect LM (L2) [full system]": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    37.67,
+    70.53,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    37.56,
+    70.68,
+    957
+   ],
+   "unseen_fpr0.01": [
+    37.07,
+    69.94,
+    864
+   ],
+   "unseen_fpr0.05": [
+    32.65,
+    64.59,
+    539
+   ]
+  },
+  "ben10_residual | experts CONFIDENCE-GATED (tau=0.7, fallback pool5_15k) greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    39.6,
+    77.37,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    39.44,
+    77.3,
+    957
+   ],
+   "unseen_fpr0.01": [
+    38.99,
+    76.73,
+    864
+   ],
+   "unseen_fpr0.05": [
+    34.71,
+    72.05,
+    539
+   ]
+  },
+  "ben10_residual | experts CONFIDENCE-GATED (tau=0.7, fallback pool5_15k) + dialect LM (L2)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    37.67,
+    70.54,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    37.56,
+    70.7,
+    957
+   ],
+   "unseen_fpr0.01": [
+    37.06,
+    69.97,
+    864
+   ],
+   "unseen_fpr0.05": [
+    32.62,
+    64.61,
+    539
+   ]
+  },
+  "matched_300m | base (zero-shot) greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    81.7,
+    97.71,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    79.75,
+    97.38,
+    957
+   ],
+   "unseen_fpr0.01": [
+    79.03,
+    97.16,
+    864
+   ],
+   "unseen_fpr0.05": [
+    75.32,
+    96.11,
+    539
+   ]
+  },
+  "matched_300m | base (zero-shot) + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    73.28,
+    114.11,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    71.91,
+    114.86,
+    957
+   ],
+   "unseen_fpr0.01": [
+    71.33,
+    114.58,
+    864
+   ],
+   "unseen_fpr0.05": [
+    66.09,
+    111.48,
+    539
+   ]
+  },
+  "matched_300m | rs12full greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    36.02,
+    70.23,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    35.84,
+    69.9,
+    957
+   ],
+   "unseen_fpr0.01": [
+    35.35,
+    69.2,
+    864
+   ],
+   "unseen_fpr0.05": [
+    31.26,
+    63.85,
+    539
+   ]
+  },
+  "matched_300m | rs12full + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    35.59,
+    65.99,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    35.4,
+    65.8,
+    957
+   ],
+   "unseen_fpr0.01": [
+    34.83,
+    64.92,
+    864
+   ],
+   "unseen_fpr0.05": [
+    30.46,
+    59.51,
+    539
+   ]
+  },
+  "matched_300m | rs12full + routed dialect LM (LM-only routing)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    35.61,
+    66.01,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    35.47,
+    65.9,
+    957
+   ],
+   "unseen_fpr0.01": [
+    34.93,
+    65.07,
+    864
+   ],
+   "unseen_fpr0.05": [
+    30.61,
+    59.66,
+    539
+   ]
+  },
+  "matched_300m | pool5_15k greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    39.28,
+    76.72,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    38.98,
+    76.43,
+    957
+   ],
+   "unseen_fpr0.01": [
+    38.51,
+    75.85,
+    864
+   ],
+   "unseen_fpr0.05": [
+    34.2,
+    71.04,
+    539
+   ]
+  },
+  "matched_300m | pool5_15k + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    37.44,
+    70.39,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    37.23,
+    70.28,
+    957
+   ],
+   "unseen_fpr0.01": [
+    36.74,
+    69.55,
+    864
+   ],
+   "unseen_fpr0.05": [
+    32.2,
+    63.92,
+    539
+   ]
+  },
+  "matched_300m | pool5_15k + routed dialect LM (LM-only routing)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    37.33,
+    69.99,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    37.13,
+    69.95,
+    957
+   ],
+   "unseen_fpr0.01": [
+    36.66,
+    69.31,
+    864
+   ],
+   "unseen_fpr0.05": [
+    32.25,
+    63.98,
+    539
+   ]
+  },
+  "matched_300m | experts ORACLE greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    38.94,
+    76.12,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    38.69,
+    75.83,
+    957
+   ],
+   "unseen_fpr0.01": [
+    38.25,
+    75.27,
+    864
+   ],
+   "unseen_fpr0.05": [
+    33.97,
+    70.66,
+    539
+   ]
+  },
+  "matched_300m | experts LEARNED greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    39.0,
+    76.23,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    38.76,
+    75.96,
+    957
+   ],
+   "unseen_fpr0.01": [
+    38.32,
+    75.42,
+    864
+   ],
+   "unseen_fpr0.05": [
+    34.03,
+    70.8,
+    539
+   ]
+  },
+  "matched_300m | experts ORACLE + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    37.1,
+    69.79,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    36.94,
+    69.78,
+    957
+   ],
+   "unseen_fpr0.01": [
+    36.46,
+    69.09,
+    864
+   ],
+   "unseen_fpr0.05": [
+    31.94,
+    63.5,
+    539
+   ]
+  },
+  "matched_300m | experts ORACLE + dialect LM (L2)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    37.0,
+    68.93,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    36.81,
+    68.96,
+    957
+   ],
+   "unseen_fpr0.01": [
+    36.35,
+    68.32,
+    864
+   ],
+   "unseen_fpr0.05": [
+    31.93,
+    63.0,
+    539
+   ]
+  },
+  "matched_300m | experts LEARNED + dialect LM (L2) [full system]": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    37.2,
+    69.51,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    37.05,
+    69.61,
+    957
+   ],
+   "unseen_fpr0.01": [
+    36.59,
+    68.97,
+    864
+   ],
+   "unseen_fpr0.05": [
+    32.22,
+    63.67,
+    539
+   ]
+  },
+  "matched_300m | experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    39.03,
+    76.25,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    38.78,
+    75.99,
+    957
+   ],
+   "unseen_fpr0.01": [
+    38.35,
+    75.44,
+    864
+   ],
+   "unseen_fpr0.05": [
+    34.05,
+    70.85,
+    539
+   ]
+  },
+  "matched_300m | experts CONFIDENCE-GATED (tau=0.8, fallback pool5_15k) + dialect LM (L2)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    37.22,
+    69.6,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    37.1,
+    69.73,
+    957
+   ],
+   "unseen_fpr0.01": [
+    36.65,
+    69.09,
+    864
+   ],
+   "unseen_fpr0.05": [
+    32.22,
+    63.72,
+    539
+   ]
+  },
+  "matched_1b_cer | base (zero-shot) greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    81.7,
+    97.71,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    79.75,
+    97.38,
+    957
+   ],
+   "unseen_fpr0.01": [
+    79.03,
+    97.16,
+    864
+   ],
+   "unseen_fpr0.05": [
+    75.32,
+    96.11,
+    539
+   ]
+  },
+  "matched_1b_cer | base (zero-shot) + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    73.28,
+    114.11,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    71.91,
+    114.86,
+    957
+   ],
+   "unseen_fpr0.01": [
+    71.33,
+    114.58,
+    864
+   ],
+   "unseen_fpr0.05": [
+    66.09,
+    111.48,
+    539
+   ]
+  },
+  "matched_1b_cer | rs12full greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    36.02,
+    70.23,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    35.84,
+    69.9,
+    957
+   ],
+   "unseen_fpr0.01": [
+    35.35,
+    69.2,
+    864
+   ],
+   "unseen_fpr0.05": [
+    31.26,
+    63.85,
+    539
+   ]
+  },
+  "matched_1b_cer | rs12full + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    35.13,
+    65.59,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    34.98,
+    65.45,
+    957
+   ],
+   "unseen_fpr0.01": [
+    34.49,
+    64.6,
+    864
+   ],
+   "unseen_fpr0.05": [
+    30.37,
+    59.54,
+    539
+   ]
+  },
+  "matched_1b_cer | rs12full + routed dialect LM (LM-only routing)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    35.15,
+    65.35,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    35.01,
+    65.24,
+    957
+   ],
+   "unseen_fpr0.01": [
+    34.52,
+    64.43,
+    864
+   ],
+   "unseen_fpr0.05": [
+    30.38,
+    59.19,
+    539
+   ]
+  },
+  "matched_1b_cer | pool5_15k greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    37.85,
+    74.68,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    37.55,
+    74.37,
+    957
+   ],
+   "unseen_fpr0.01": [
+    37.09,
+    73.78,
+    864
+   ],
+   "unseen_fpr0.05": [
+    32.83,
+    68.39,
+    539
+   ]
+  },
+  "matched_1b_cer | pool5_15k + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    35.89,
+    67.12,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    35.59,
+    66.98,
+    957
+   ],
+   "unseen_fpr0.01": [
+    35.16,
+    66.41,
+    864
+   ],
+   "unseen_fpr0.05": [
+    30.99,
+    61.15,
+    539
+   ]
+  },
+  "matched_1b_cer | pool5_15k + routed dialect LM (LM-only routing)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    35.87,
+    67.19,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    35.61,
+    67.06,
+    957
+   ],
+   "unseen_fpr0.01": [
+    35.15,
+    66.45,
+    864
+   ],
+   "unseen_fpr0.05": [
+    31.06,
+    61.41,
+    539
+   ]
+  },
+  "matched_1b_cer | experts ORACLE greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    36.58,
+    72.17,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    36.34,
+    72.02,
+    957
+   ],
+   "unseen_fpr0.01": [
+    35.87,
+    71.37,
+    864
+   ],
+   "unseen_fpr0.05": [
+    31.58,
+    66.09,
+    539
+   ]
+  },
+  "matched_1b_cer | experts LEARNED greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    36.84,
+    72.62,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    36.66,
+    72.5,
+    957
+   ],
+   "unseen_fpr0.01": [
+    36.19,
+    71.89,
+    864
+   ],
+   "unseen_fpr0.05": [
+    31.93,
+    66.71,
+    539
+   ]
+  },
+  "matched_1b_cer | experts ORACLE + pooled LM (L1)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    34.67,
+    64.7,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    34.5,
+    64.84,
+    957
+   ],
+   "unseen_fpr0.01": [
+    34.03,
+    64.17,
+    864
+   ],
+   "unseen_fpr0.05": [
+    29.9,
+    58.99,
+    539
+   ]
+  },
+  "matched_1b_cer | experts ORACLE + dialect LM (L2)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    34.63,
+    64.91,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    34.43,
+    64.98,
+    957
+   ],
+   "unseen_fpr0.01": [
+    33.97,
+    64.26,
+    864
+   ],
+   "unseen_fpr0.05": [
+    29.84,
+    58.89,
+    539
+   ]
+  },
+  "matched_1b_cer | experts LEARNED + dialect LM (L2) [full system]": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    35.03,
+    65.72,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    34.9,
+    65.87,
+    957
+   ],
+   "unseen_fpr0.01": [
+    34.47,
+    65.2,
+    864
+   ],
+   "unseen_fpr0.05": [
+    30.36,
+    59.9,
+    539
+   ]
+  },
+  "matched_1b_cer | experts CONFIDENCE-GATED (tau=0.0, fallback pool5_15k) greedy": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    36.84,
+    72.62,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    36.66,
+    72.5,
+    957
+   ],
+   "unseen_fpr0.01": [
+    36.19,
+    71.89,
+    864
+   ],
+   "unseen_fpr0.05": [
+    31.93,
+    66.71,
+    539
+   ]
+  },
+  "matched_1b_cer | experts CONFIDENCE-GATED (tau=0.0, fallback pool5_15k) + dialect LM (L2)": {
+   "ref_order_match": "1281/1281",
+   "all": [
+    35.03,
+    65.72,
+    1281
+   ],
+   "unseen_fpr0.005": [
+    34.9,
+    65.87,
+    957
+   ],
+   "unseen_fpr0.01": [
+    34.47,
+    65.2,
+    864
+   ],
+   "unseen_fpr0.05": [
+    30.36,
+    59.9,
+    539
+   ]
+  }
+ },
+ "bootstrap": {
+  "ben10_experts | experts LEARNED greedy  MINUS  ben10_experts | pool5_15k greedy [all]": [
+   4.83,
+   4.36,
+   5.31,
+   1281
+  ],
+  "ben10_experts | experts LEARNED greedy  MINUS  ben10_experts | pool5_15k greedy [unseen_fpr0.01]": [
+   4.97,
+   4.39,
+   5.6,
+   864
+  ],
+  "ben10_experts | experts ORACLE greedy  MINUS  ben10_experts | pool5_15k greedy [all]": [
+   1.45,
+   1.17,
+   1.71,
+   1281
+  ],
+  "ben10_experts | experts ORACLE greedy  MINUS  ben10_experts | pool5_15k greedy [unseen_fpr0.01]": [
+   1.53,
+   1.27,
+   1.79,
+   864
+  ],
+  "ben10_experts | experts LEARNED + dialect LM (L2) [full system]  MINUS  ben10_experts | pool5_15k + pooled LM (L1) [all]": [
+   5.42,
+   4.9,
+   5.98,
+   1281
+  ],
+  "ben10_experts | experts LEARNED + dialect LM (L2) [full system]  MINUS  ben10_experts | pool5_15k + pooled LM (L1) [unseen_fpr0.01]": [
+   5.77,
+   5.13,
+   6.45,
+   864
+  ],
+  "ben10_residual | experts LEARNED greedy  MINUS  ben10_residual | pool5_15k greedy [all]": [
+   -0.28,
+   -0.42,
+   -0.16,
+   1281
+  ],
+  "ben10_residual | experts LEARNED greedy  MINUS  ben10_residual | pool5_15k greedy [unseen_fpr0.01]": [
+   -0.12,
+   -0.23,
+   -0.01,
+   864
+  ],
+  "ben10_residual | experts ORACLE greedy  MINUS  ben10_residual | pool5_15k greedy [all]": [
+   -0.35,
+   -0.48,
+   -0.23,
+   1281
+  ],
+  "ben10_residual | experts ORACLE greedy  MINUS  ben10_residual | pool5_15k greedy [unseen_fpr0.01]": [
+   -0.2,
+   -0.31,
+   -0.09,
+   864
+  ],
+  "ben10_residual | experts LEARNED + dialect LM (L2) [full system]  MINUS  ben10_residual | pool5_15k + pooled LM (L1) [all]": [
+   -0.12,
+   -0.27,
+   0.04,
+   1281
+  ],
+  "ben10_residual | experts LEARNED + dialect LM (L2) [full system]  MINUS  ben10_residual | pool5_15k + pooled LM (L1) [unseen_fpr0.01]": [
+   -0.02,
+   -0.2,
+   0.16,
+   864
+  ],
+  "matched_300m | experts LEARNED greedy  MINUS  matched_300m | pool5_15k greedy [all]": [
+   -0.28,
+   -0.36,
+   -0.2,
+   1281
+  ],
+  "matched_300m | experts LEARNED greedy  MINUS  matched_300m | pool5_15k greedy [unseen_fpr0.01]": [
+   -0.19,
+   -0.27,
+   -0.1,
+   864
+  ],
+  "matched_300m | experts ORACLE greedy  MINUS  matched_300m | pool5_15k greedy [all]": [
+   -0.34,
+   -0.42,
+   -0.26,
+   1281
+  ],
+  "matched_300m | experts ORACLE greedy  MINUS  matched_300m | pool5_15k greedy [unseen_fpr0.01]": [
+   -0.26,
+   -0.35,
+   -0.18,
+   864
+  ],
+  "matched_300m | experts LEARNED + dialect LM (L2) [full system]  MINUS  matched_300m | pool5_15k + pooled LM (L1) [all]": [
+   -0.24,
+   -0.4,
+   -0.08,
+   1281
+  ],
+  "matched_300m | experts LEARNED + dialect LM (L2) [full system]  MINUS  matched_300m | pool5_15k + pooled LM (L1) [unseen_fpr0.01]": [
+   -0.15,
+   -0.34,
+   0.03,
+   864
+  ],
+  "matched_1b_cer | experts LEARNED greedy  MINUS  matched_1b_cer | pool5_15k greedy [all]": [
+   -1.01,
+   -1.21,
+   -0.81,
+   1281
+  ],
+  "matched_1b_cer | experts LEARNED greedy  MINUS  matched_1b_cer | pool5_15k greedy [unseen_fpr0.01]": [
+   -0.9,
+   -1.13,
+   -0.67,
+   864
+  ],
+  "matched_1b_cer | experts ORACLE greedy  MINUS  matched_1b_cer | pool5_15k greedy [all]": [
+   -1.27,
+   -1.45,
+   -1.09,
+   1281
+  ],
+  "matched_1b_cer | experts ORACLE greedy  MINUS  matched_1b_cer | pool5_15k greedy [unseen_fpr0.01]": [
+   -1.22,
+   -1.42,
+   -1.02,
+   864
+  ],
+  "matched_1b_cer | experts LEARNED + dialect LM (L2) [full system]  MINUS  matched_1b_cer | pool5_15k + pooled LM (L1) [all]": [
+   -0.87,
+   -1.12,
+   -0.61,
+   1281
+  ],
+  "matched_1b_cer | experts LEARNED + dialect LM (L2) [full system]  MINUS  matched_1b_cer | pool5_15k + pooled LM (L1) [unseen_fpr0.01]": [
+   -0.69,
+   -1.0,
+   -0.38,
+   864
+  ]
+ }
+}

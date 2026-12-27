@@ -1,0 +1,17 @@
+{
+ "clips": 200,
+ "audio_seconds": 3474.6,
+ "gpu": "Tesla T4",
+ "batch": 1,
+ "dtype": "fp32",
+ "rtf_300M_r40": 0.018198508648624635,
+ "params_300M_frozen_lora": [
+  325982896,
+  7864320
+ ],
+ "rtf_1B_r40": 0.04507980932838056,
+ "params_1B_frozen_lora": [
+  975675056,
+  19660800
+ ]
+}

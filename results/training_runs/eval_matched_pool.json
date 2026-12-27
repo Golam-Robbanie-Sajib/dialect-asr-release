@@ -1,0 +1,98 @@
+[
+ {
+  "adapter": "adapter_matched_pool_step_4500.pt",
+  "set": "dev",
+  "n": 707,
+  "cer": 30.96,
+  "wer": 68.42,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_pool_step_4500.pt",
+  "set": "test_ctg",
+  "n": 175,
+  "cer": 41.24,
+  "wer": 84.54,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_pool_step_4500.pt",
+  "set": "test_syl",
+  "n": 762,
+  "cer": 40.88,
+  "wer": 76.86,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_pool_step_4500.pt",
+  "set": "test_hbj",
+  "n": 113,
+  "cer": 24.5,
+  "wer": 59.01,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_pool_step_4500.pt",
+  "set": "test_sdp",
+  "n": 130,
+  "cer": 42.91,
+  "wer": 82.76,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_pool_step_4500.pt",
+  "set": "test_bsl",
+  "n": 101,
+  "cer": 36.87,
+  "wer": 74.66,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_pool_step_5000.pt",
+  "set": "dev",
+  "n": 707,
+  "cer": 30.95,
+  "wer": 68.5,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_pool_step_5000.pt",
+  "set": "test_ctg",
+  "n": 175,
+  "cer": 41.13,
+  "wer": 84.4,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_pool_step_5000.pt",
+  "set": "test_syl",
+  "n": 762,
+  "cer": 40.96,
+  "wer": 77.09,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_pool_step_5000.pt",
+  "set": "test_hbj",
+  "n": 113,
+  "cer": 24.53,
+  "wer": 59.08,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_pool_step_5000.pt",
+  "set": "test_sdp",
+  "n": 130,
+  "cer": 42.98,
+  "wer": 83.18,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_pool_step_5000.pt",
+  "set": "test_bsl",
+  "n": 101,
+  "cer": 36.7,
+  "wer": 74.55,
+  "empty": 0
+ }
+]

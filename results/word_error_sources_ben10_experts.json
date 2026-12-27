@@ -1,0 +1,1580 @@
+{
+ "base (zero-shot) greedy": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 81.2,
+   "CER_space_free": 84.94,
+   "WER": 97.71,
+   "word_errors_bucketed": 46490,
+   "buckets_pct_of_word_errors": {
+    "other": 98.1,
+    "near_miss1": 1.0,
+    "near_miss2": 0.9,
+    "space": 0.0,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 97.7,
+   "WER_if_also_near_miss1_fixed": 96.74,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 10.9
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 73.14,
+   "CER_space_free": 77.74,
+   "WER": 94.94,
+   "word_errors_bucketed": 4410,
+   "buckets_pct_of_word_errors": {
+    "other": 98.0,
+    "near_miss1": 1.1,
+    "near_miss2": 0.9,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 94.92,
+   "WER_if_also_near_miss1_fixed": 93.89,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 14.8
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 60.16,
+   "CER_space_free": 63.63,
+   "WER": 95.51,
+   "word_errors_bucketed": 6060,
+   "buckets_pct_of_word_errors": {
+    "other": 98.1,
+    "near_miss1": 0.7,
+    "near_miss2": 1.1
+   },
+   "WER_if_space_and_unicode_forgiven": 95.51,
+   "WER_if_also_near_miss1_fixed": 94.8,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 13.8
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 91.99,
+   "CER_space_free": 94.28,
+   "WER": 98.8,
+   "word_errors_bucketed": 4035,
+   "buckets_pct_of_word_errors": {
+    "near_miss2": 0.3,
+    "near_miss1": 0.3,
+    "other": 99.4
+   },
+   "WER_if_space_and_unicode_forgiven": 98.8,
+   "WER_if_also_near_miss1_fixed": 98.53,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 11.8
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 92.97,
+   "CER_space_free": 97.78,
+   "WER": 99.75,
+   "word_errors_bucketed": 4732,
+   "buckets_pct_of_word_errors": {
+    "other": 100.0
+   },
+   "WER_if_space_and_unicode_forgiven": 99.75,
+   "WER_if_also_near_miss1_fixed": 99.75,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 10.7
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 83.64,
+   "CER_space_free": 87.32,
+   "WER": 98.16,
+   "word_errors_bucketed": 27253,
+   "buckets_pct_of_word_errors": {
+    "other": 97.6,
+    "near_miss2": 1.1,
+    "near_miss1": 1.3,
+    "space": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 98.15,
+   "WER_if_also_near_miss1_fixed": 96.89,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 9.5
+  }
+ },
+ "base (zero-shot) + pooled LM (L1)": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 72.33,
+   "CER_space_free": 74.79,
+   "WER": 114.11,
+   "word_errors_bucketed": 54295,
+   "buckets_pct_of_word_errors": {
+    "other": 96.9,
+    "near_miss1": 1.5,
+    "near_miss2": 1.5,
+    "space": 0.1
+   },
+   "WER_if_space_and_unicode_forgiven": 113.97,
+   "WER_if_also_near_miss1_fixed": 112.28,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 9.3
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 55.19,
+   "CER_space_free": 57.7,
+   "WER": 101.89,
+   "word_errors_bucketed": 4733,
+   "buckets_pct_of_word_errors": {
+    "other": 94.1,
+    "space": 0.3,
+    "near_miss1": 2.7,
+    "near_miss2": 3.0
+   },
+   "WER_if_space_and_unicode_forgiven": 101.64,
+   "WER_if_also_near_miss1_fixed": 98.88,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 13.8
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 74.35,
+   "CER_space_free": 75.15,
+   "WER": 150.23,
+   "word_errors_bucketed": 9532,
+   "buckets_pct_of_word_errors": {
+    "other": 98.8,
+    "near_miss1": 0.5,
+    "near_miss2": 0.7
+   },
+   "WER_if_space_and_unicode_forgiven": 150.23,
+   "WER_if_also_near_miss1_fixed": 149.46,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 8.8
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 80.36,
+   "CER_space_free": 83.11,
+   "WER": 101.69,
+   "word_errors_bucketed": 4153,
+   "buckets_pct_of_word_errors": {
+    "other": 98.4,
+    "near_miss2": 0.6,
+    "near_miss1": 1.0,
+    "space": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 101.64,
+   "WER_if_also_near_miss1_fixed": 100.64,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 11.3
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 79.12,
+   "CER_space_free": 85.7,
+   "WER": 105.84,
+   "word_errors_bucketed": 5021,
+   "buckets_pct_of_word_errors": {
+    "other": 98.7,
+    "near_miss2": 0.9,
+    "near_miss1": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 105.84,
+   "WER_if_also_near_miss1_fixed": 105.35,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 10.1
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 72.37,
+   "CER_space_free": 74.47,
+   "WER": 111.14,
+   "word_errors_bucketed": 30856,
+   "buckets_pct_of_word_errors": {
+    "other": 96.3,
+    "near_miss1": 1.8,
+    "near_miss2": 1.7,
+    "space": 0.2
+   },
+   "WER_if_space_and_unicode_forgiven": 110.95,
+   "WER_if_also_near_miss1_fixed": 108.93,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 8.3
+  }
+ },
+ "pool5 greedy": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 41.84,
+   "CER_space_free": 43.44,
+   "WER": 81.29,
+   "word_errors_bucketed": 38679,
+   "buckets_pct_of_word_errors": {
+    "other": 86.9,
+    "near_miss1": 7.7,
+    "near_miss2": 5.1,
+    "space": 0.4,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 80.97,
+   "WER_if_also_near_miss1_fixed": 74.75,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 12.2
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 39.63,
+   "CER_space_free": 41.11,
+   "WER": 78.6,
+   "word_errors_bucketed": 3651,
+   "buckets_pct_of_word_errors": {
+    "other": 86.7,
+    "near_miss2": 4.9,
+    "near_miss1": 8.0,
+    "space": 0.4
+   },
+   "WER_if_space_and_unicode_forgiven": 78.26,
+   "WER_if_also_near_miss1_fixed": 71.99,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 16.6
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 44.33,
+   "CER_space_free": 46.89,
+   "WER": 88.12,
+   "word_errors_bucketed": 5591,
+   "buckets_pct_of_word_errors": {
+    "other": 90.2,
+    "near_miss1": 5.2,
+    "near_miss2": 4.3,
+    "space": 0.2
+   },
+   "WER_if_space_and_unicode_forgiven": 87.93,
+   "WER_if_also_near_miss1_fixed": 83.34,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 14.6
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 27.19,
+   "CER_space_free": 27.72,
+   "WER": 65.84,
+   "word_errors_bucketed": 2689,
+   "buckets_pct_of_word_errors": {
+    "near_miss1": 13.8,
+    "other": 76.8,
+    "near_miss2": 8.0,
+    "space": 1.4
+   },
+   "WER_if_space_and_unicode_forgiven": 64.94,
+   "WER_if_also_near_miss1_fixed": 55.83,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 14.9
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 46.11,
+   "CER_space_free": 47.74,
+   "WER": 86.72,
+   "word_errors_bucketed": 4114,
+   "buckets_pct_of_word_errors": {
+    "other": 92.3,
+    "near_miss1": 4.2,
+    "near_miss2": 3.2,
+    "space": 0.2,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 86.49,
+   "WER_if_also_near_miss1_fixed": 82.86,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 11.7
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 43.12,
+   "CER_space_free": 44.7,
+   "WER": 81.53,
+   "word_errors_bucketed": 22634,
+   "buckets_pct_of_word_errors": {
+    "other": 86.3,
+    "near_miss1": 8.1,
+    "near_miss2": 5.2,
+    "space": 0.3
+   },
+   "WER_if_space_and_unicode_forgiven": 81.24,
+   "WER_if_also_near_miss1_fixed": 74.64,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 10.7
+  }
+ },
+ "pool5 + pooled LM (L1)": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 39.07,
+   "CER_space_free": 41.08,
+   "WER": 72.52,
+   "word_errors_bucketed": 34506,
+   "buckets_pct_of_word_errors": {
+    "other": 83.0,
+    "near_miss1": 9.7,
+    "near_miss2": 6.9,
+    "space": 0.4,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 72.2,
+   "WER_if_also_near_miss1_fixed": 65.14,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 13.8
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 37.6,
+   "CER_space_free": 39.68,
+   "WER": 70.66,
+   "word_errors_bucketed": 3282,
+   "buckets_pct_of_word_errors": {
+    "other": 83.5,
+    "near_miss1": 9.2,
+    "near_miss2": 7.0,
+    "space": 0.3
+   },
+   "WER_if_space_and_unicode_forgiven": 70.44,
+   "WER_if_also_near_miss1_fixed": 63.96,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 18.6
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 41.67,
+   "CER_space_free": 44.71,
+   "WER": 81.53,
+   "word_errors_bucketed": 5173,
+   "buckets_pct_of_word_errors": {
+    "other": 84.3,
+    "near_miss1": 8.4,
+    "near_miss2": 7.0,
+    "space": 0.3
+   },
+   "WER_if_space_and_unicode_forgiven": 81.25,
+   "WER_if_also_near_miss1_fixed": 74.41,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 16.0
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 24.6,
+   "CER_space_free": 25.83,
+   "WER": 54.48,
+   "word_errors_bucketed": 2225,
+   "buckets_pct_of_word_errors": {
+    "near_miss1": 16.6,
+    "near_miss2": 10.0,
+    "other": 71.4,
+    "space": 2.0
+   },
+   "WER_if_space_and_unicode_forgiven": 53.4,
+   "WER_if_also_near_miss1_fixed": 44.34,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 18.7
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 42.75,
+   "CER_space_free": 44.95,
+   "WER": 77.59,
+   "word_errors_bucketed": 3681,
+   "buckets_pct_of_word_errors": {
+    "other": 88.0,
+    "near_miss2": 5.3,
+    "near_miss1": 6.4,
+    "space": 0.3,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 77.36,
+   "WER_if_also_near_miss1_fixed": 72.37,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 13.1
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 40.27,
+   "CER_space_free": 42.14,
+   "WER": 72.56,
+   "word_errors_bucketed": 20145,
+   "buckets_pct_of_word_errors": {
+    "other": 82.9,
+    "near_miss2": 6.7,
+    "near_miss1": 10.0,
+    "space": 0.3
+   },
+   "WER_if_space_and_unicode_forgiven": 72.31,
+   "WER_if_also_near_miss1_fixed": 65.05,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 12.0
+  }
+ },
+ "pool5 + routed dialect LM (LM-only routing)": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 40.97,
+   "CER_space_free": 43.28,
+   "WER": 78.11,
+   "word_errors_bucketed": 37166,
+   "buckets_pct_of_word_errors": {
+    "other": 83.3,
+    "near_miss2": 6.7,
+    "near_miss1": 9.7,
+    "space": 0.3,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 77.88,
+   "WER_if_also_near_miss1_fixed": 70.32,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 12.8
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 36.37,
+   "CER_space_free": 38.48,
+   "WER": 67.77,
+   "word_errors_bucketed": 3148,
+   "buckets_pct_of_word_errors": {
+    "other": 83.4,
+    "near_miss1": 9.1,
+    "near_miss2": 7.1,
+    "space": 0.4
+   },
+   "WER_if_space_and_unicode_forgiven": 67.51,
+   "WER_if_also_near_miss1_fixed": 61.31,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 18.7
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 40.6,
+   "CER_space_free": 43.62,
+   "WER": 80.09,
+   "word_errors_bucketed": 5082,
+   "buckets_pct_of_word_errors": {
+    "other": 84.8,
+    "near_miss2": 7.0,
+    "near_miss1": 7.9,
+    "space": 0.4
+   },
+   "WER_if_space_and_unicode_forgiven": 79.78,
+   "WER_if_also_near_miss1_fixed": 73.46,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 16.3
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 26.63,
+   "CER_space_free": 28.14,
+   "WER": 60.43,
+   "word_errors_bucketed": 2468,
+   "buckets_pct_of_word_errors": {
+    "near_miss1": 16.7,
+    "near_miss2": 10.5,
+    "other": 71.8,
+    "space": 1.0
+   },
+   "WER_if_space_and_unicode_forgiven": 59.84,
+   "WER_if_also_near_miss1_fixed": 49.76,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 16.9
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 42.65,
+   "CER_space_free": 44.83,
+   "WER": 76.5,
+   "word_errors_bucketed": 3629,
+   "buckets_pct_of_word_errors": {
+    "other": 87.4,
+    "near_miss2": 5.6,
+    "near_miss1": 6.6,
+    "space": 0.4,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 76.18,
+   "WER_if_also_near_miss1_fixed": 71.14,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 13.2
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 43.67,
+   "CER_space_free": 45.99,
+   "WER": 82.26,
+   "word_errors_bucketed": 22839,
+   "buckets_pct_of_word_errors": {
+    "other": 83.5,
+    "near_miss2": 6.4,
+    "near_miss1": 9.9,
+    "space": 0.2
+   },
+   "WER_if_space_and_unicode_forgiven": 82.12,
+   "WER_if_also_near_miss1_fixed": 73.99,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 10.8
+  }
+ },
+ "pool5_15k greedy": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 39.9,
+   "CER_space_free": 41.56,
+   "WER": 77.77,
+   "word_errors_bucketed": 37002,
+   "buckets_pct_of_word_errors": {
+    "other": 84.5,
+    "near_miss1": 9.2,
+    "near_miss2": 5.7,
+    "space": 0.5,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 77.34,
+   "WER_if_also_near_miss1_fixed": 70.18,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 12.5
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 36.99,
+   "CER_space_free": 38.54,
+   "WER": 74.92,
+   "word_errors_bucketed": 3480,
+   "buckets_pct_of_word_errors": {
+    "other": 84.6,
+    "near_miss1": 8.9,
+    "near_miss2": 5.9,
+    "space": 0.7
+   },
+   "WER_if_space_and_unicode_forgiven": 74.42,
+   "WER_if_also_near_miss1_fixed": 67.79,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 16.8
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 41.5,
+   "CER_space_free": 44.26,
+   "WER": 85.11,
+   "word_errors_bucketed": 5400,
+   "buckets_pct_of_word_errors": {
+    "other": 87.2,
+    "near_miss1": 7.2,
+    "near_miss2": 5.3,
+    "space": 0.3
+   },
+   "WER_if_space_and_unicode_forgiven": 84.89,
+   "WER_if_also_near_miss1_fixed": 78.75,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 15.2
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 25.16,
+   "CER_space_free": 25.83,
+   "WER": 59.97,
+   "word_errors_bucketed": 2449,
+   "buckets_pct_of_word_errors": {
+    "near_miss1": 14.9,
+    "near_miss2": 10.0,
+    "other": 73.5,
+    "space": 1.6
+   },
+   "WER_if_space_and_unicode_forgiven": 59.01,
+   "WER_if_also_near_miss1_fixed": 50.07,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 16.1
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 43.26,
+   "CER_space_free": 44.67,
+   "WER": 82.95,
+   "word_errors_bucketed": 3935,
+   "buckets_pct_of_word_errors": {
+    "other": 90.4,
+    "near_miss1": 5.4,
+    "near_miss2": 3.8,
+    "space": 0.4
+   },
+   "WER_if_space_and_unicode_forgiven": 82.61,
+   "WER_if_also_near_miss1_fixed": 78.14,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 12.2
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 41.65,
+   "CER_space_free": 43.29,
+   "WER": 78.3,
+   "word_errors_bucketed": 21738,
+   "buckets_pct_of_word_errors": {
+    "near_miss1": 9.8,
+    "other": 84.0,
+    "near_miss2": 5.7,
+    "space": 0.5,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 77.9,
+   "WER_if_also_near_miss1_fixed": 70.22,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 10.9
+  }
+ },
+ "pool5_15k + pooled LM (L1)": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 37.79,
+   "CER_space_free": 39.62,
+   "WER": 71.16,
+   "word_errors_bucketed": 33857,
+   "buckets_pct_of_word_errors": {
+    "other": 81.6,
+    "near_miss2": 6.9,
+    "near_miss1": 10.9,
+    "space": 0.6,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 70.7,
+   "WER_if_also_near_miss1_fixed": 62.98,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 13.7
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 35.05,
+   "CER_space_free": 36.94,
+   "WER": 67.71,
+   "word_errors_bucketed": 3145,
+   "buckets_pct_of_word_errors": {
+    "other": 81.1,
+    "near_miss1": 9.7,
+    "near_miss2": 8.9,
+    "space": 0.3
+   },
+   "WER_if_space_and_unicode_forgiven": 67.49,
+   "WER_if_also_near_miss1_fixed": 60.95,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 18.8
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 38.9,
+   "CER_space_free": 41.78,
+   "WER": 78.57,
+   "word_errors_bucketed": 4985,
+   "buckets_pct_of_word_errors": {
+    "other": 82.8,
+    "near_miss2": 7.1,
+    "near_miss1": 9.6,
+    "space": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 78.19,
+   "WER_if_also_near_miss1_fixed": 70.62,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 16.5
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 22.77,
+   "CER_space_free": 23.91,
+   "WER": 51.42,
+   "word_errors_bucketed": 2100,
+   "buckets_pct_of_word_errors": {
+    "near_miss2": 9.9,
+    "other": 68.3,
+    "near_miss1": 19.1,
+    "space": 2.7
+   },
+   "WER_if_space_and_unicode_forgiven": 50.05,
+   "WER_if_also_near_miss1_fixed": 40.21,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 19.0
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 40.62,
+   "CER_space_free": 42.48,
+   "WER": 74.83,
+   "word_errors_bucketed": 3550,
+   "buckets_pct_of_word_errors": {
+    "other": 85.9,
+    "near_miss1": 7.6,
+    "near_miss2": 5.8,
+    "space": 0.6,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 74.37,
+   "WER_if_also_near_miss1_fixed": 68.66,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 13.4
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 39.76,
+   "CER_space_free": 41.45,
+   "WER": 72.32,
+   "word_errors_bucketed": 20077,
+   "buckets_pct_of_word_errors": {
+    "other": 82.1,
+    "near_miss2": 6.4,
+    "near_miss1": 11.0,
+    "space": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 71.94,
+   "WER_if_also_near_miss1_fixed": 63.96,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 11.7
+  }
+ },
+ "pool5_15k + routed dialect LM (LM-only routing)": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 39.37,
+   "CER_space_free": 41.32,
+   "WER": 76.4,
+   "word_errors_bucketed": 36354,
+   "buckets_pct_of_word_errors": {
+    "other": 81.7,
+    "near_miss2": 6.7,
+    "near_miss1": 11.0,
+    "space": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 76.04,
+   "WER_if_also_near_miss1_fixed": 67.6,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 12.7
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 34.15,
+   "CER_space_free": 35.99,
+   "WER": 65.96,
+   "word_errors_bucketed": 3064,
+   "buckets_pct_of_word_errors": {
+    "other": 81.0,
+    "near_miss1": 9.8,
+    "near_miss2": 8.6,
+    "space": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 65.62,
+   "WER_if_also_near_miss1_fixed": 59.14,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 18.4
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 38.39,
+   "CER_space_free": 41.22,
+   "WER": 77.84,
+   "word_errors_bucketed": 4939,
+   "buckets_pct_of_word_errors": {
+    "other": 83.3,
+    "near_miss2": 6.8,
+    "near_miss1": 9.4,
+    "space": 0.4
+   },
+   "WER_if_space_and_unicode_forgiven": 77.49,
+   "WER_if_also_near_miss1_fixed": 70.15,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 16.5
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 23.86,
+   "CER_space_free": 24.91,
+   "WER": 54.26,
+   "word_errors_bucketed": 2216,
+   "buckets_pct_of_word_errors": {
+    "near_miss1": 16.5,
+    "near_miss2": 10.2,
+    "other": 71.3,
+    "space": 2.0
+   },
+   "WER_if_space_and_unicode_forgiven": 53.18,
+   "WER_if_also_near_miss1_fixed": 44.25,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 17.9
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 40.52,
+   "CER_space_free": 42.47,
+   "WER": 73.69,
+   "word_errors_bucketed": 3496,
+   "buckets_pct_of_word_errors": {
+    "other": 85.8,
+    "near_miss1": 8.2,
+    "near_miss2": 5.6,
+    "space": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 73.33,
+   "WER_if_also_near_miss1_fixed": 67.33,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 13.6
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 42.56,
+   "CER_space_free": 44.46,
+   "WER": 81.54,
+   "word_errors_bucketed": 22639,
+   "buckets_pct_of_word_errors": {
+    "other": 81.9,
+    "near_miss2": 6.3,
+    "near_miss1": 11.5,
+    "space": 0.3
+   },
+   "WER_if_space_and_unicode_forgiven": 81.28,
+   "WER_if_also_near_miss1_fixed": 71.92,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 10.5
+  }
+ },
+ "experts ORACLE greedy": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 41.34,
+   "CER_space_free": 42.93,
+   "WER": 80.75,
+   "word_errors_bucketed": 38422,
+   "buckets_pct_of_word_errors": {
+    "other": 86.3,
+    "near_miss2": 5.2,
+    "near_miss1": 8.0,
+    "space": 0.5,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 80.34,
+   "WER_if_also_near_miss1_fixed": 73.9,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 12.1
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 37.39,
+   "CER_space_free": 38.68,
+   "WER": 75.31,
+   "word_errors_bucketed": 3498,
+   "buckets_pct_of_word_errors": {
+    "other": 85.8,
+    "near_miss1": 8.4,
+    "near_miss2": 5.3,
+    "space": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 74.96,
+   "WER_if_also_near_miss1_fixed": 68.63,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 16.5
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 43.86,
+   "CER_space_free": 46.54,
+   "WER": 87.63,
+   "word_errors_bucketed": 5560,
+   "buckets_pct_of_word_errors": {
+    "other": 89.8,
+    "near_miss2": 4.5,
+    "near_miss1": 5.6,
+    "space": 0.1
+   },
+   "WER_if_space_and_unicode_forgiven": 87.57,
+   "WER_if_also_near_miss1_fixed": 82.62,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 14.7
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 27.53,
+   "CER_space_free": 27.98,
+   "WER": 66.23,
+   "word_errors_bucketed": 2705,
+   "buckets_pct_of_word_errors": {
+    "near_miss1": 13.3,
+    "other": 77.0,
+    "near_miss2": 8.1,
+    "space": 1.7
+   },
+   "WER_if_space_and_unicode_forgiven": 65.13,
+   "WER_if_also_near_miss1_fixed": 56.34,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 14.6
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 43.21,
+   "CER_space_free": 44.7,
+   "WER": 83.81,
+   "word_errors_bucketed": 3976,
+   "buckets_pct_of_word_errors": {
+    "other": 90.0,
+    "near_miss2": 3.8,
+    "near_miss1": 5.6,
+    "space": 0.6,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 83.28,
+   "WER_if_also_near_miss1_fixed": 78.6,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 12.0
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 43.18,
+   "CER_space_free": 44.77,
+   "WER": 81.7,
+   "word_errors_bucketed": 22683,
+   "buckets_pct_of_word_errors": {
+    "other": 86.0,
+    "near_miss1": 8.3,
+    "near_miss2": 5.3,
+    "space": 0.5,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 81.33,
+   "WER_if_also_near_miss1_fixed": 74.57,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 10.6
+  }
+ },
+ "experts LEARNED greedy": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 44.72,
+   "CER_space_free": 46.43,
+   "WER": 85.42,
+   "word_errors_bucketed": 40643,
+   "buckets_pct_of_word_errors": {
+    "other": 87.9,
+    "near_miss2": 4.9,
+    "near_miss1": 6.9,
+    "space": 0.3,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 85.15,
+   "WER_if_also_near_miss1_fixed": 79.24,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 11.7
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 37.67,
+   "CER_space_free": 38.95,
+   "WER": 75.74,
+   "word_errors_bucketed": 3518,
+   "buckets_pct_of_word_errors": {
+    "other": 86.0,
+    "near_miss1": 8.3,
+    "near_miss2": 5.2,
+    "space": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 75.39,
+   "WER_if_also_near_miss1_fixed": 69.11,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 16.5
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 43.9,
+   "CER_space_free": 46.57,
+   "WER": 87.66,
+   "word_errors_bucketed": 5562,
+   "buckets_pct_of_word_errors": {
+    "other": 89.8,
+    "near_miss2": 4.5,
+    "near_miss1": 5.7,
+    "space": 0.1
+   },
+   "WER_if_space_and_unicode_forgiven": 87.6,
+   "WER_if_also_near_miss1_fixed": 82.63,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 14.7
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 29.65,
+   "CER_space_free": 30.37,
+   "WER": 70.69,
+   "word_errors_bucketed": 2887,
+   "buckets_pct_of_word_errors": {
+    "near_miss1": 11.6,
+    "other": 79.5,
+    "near_miss2": 8.0,
+    "space": 0.9
+   },
+   "WER_if_space_and_unicode_forgiven": 70.03,
+   "WER_if_also_near_miss1_fixed": 61.8,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 14.2
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 44.97,
+   "CER_space_free": 46.36,
+   "WER": 85.31,
+   "word_errors_bucketed": 4047,
+   "buckets_pct_of_word_errors": {
+    "other": 90.8,
+    "near_miss2": 3.5,
+    "near_miss1": 5.1,
+    "space": 0.5,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 84.82,
+   "WER_if_also_near_miss1_fixed": 80.44,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 11.9
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 48.26,
+   "CER_space_free": 50.04,
+   "WER": 88.71,
+   "word_errors_bucketed": 24629,
+   "buckets_pct_of_word_errors": {
+    "near_miss2": 4.8,
+    "other": 88.3,
+    "near_miss1": 6.7,
+    "space": 0.2,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 88.5,
+   "WER_if_also_near_miss1_fixed": 82.52,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 10.0
+  }
+ },
+ "experts ORACLE + pooled LM (L1)": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 38.23,
+   "CER_space_free": 40.1,
+   "WER": 72.34,
+   "word_errors_bucketed": 34420,
+   "buckets_pct_of_word_errors": {
+    "other": 82.3,
+    "near_miss1": 10.2,
+    "near_miss2": 6.9,
+    "space": 0.6,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 71.89,
+   "WER_if_also_near_miss1_fixed": 64.52,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 13.5
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 34.65,
+   "CER_space_free": 36.4,
+   "WER": 66.98,
+   "word_errors_bucketed": 3111,
+   "buckets_pct_of_word_errors": {
+    "other": 82.2,
+    "near_miss1": 10.1,
+    "near_miss2": 7.2,
+    "space": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 66.67,
+   "WER_if_also_near_miss1_fixed": 59.91,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 18.3
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 40.33,
+   "CER_space_free": 43.42,
+   "WER": 80.52,
+   "word_errors_bucketed": 5109,
+   "buckets_pct_of_word_errors": {
+    "other": 83.2,
+    "near_miss1": 8.8,
+    "near_miss2": 7.6,
+    "space": 0.4
+   },
+   "WER_if_space_and_unicode_forgiven": 80.17,
+   "WER_if_also_near_miss1_fixed": 73.11,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 16.1
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 23.97,
+   "CER_space_free": 24.98,
+   "WER": 53.75,
+   "word_errors_bucketed": 2195,
+   "buckets_pct_of_word_errors": {
+    "near_miss1": 15.7,
+    "near_miss2": 10.0,
+    "other": 72.0,
+    "space": 2.3
+   },
+   "WER_if_space_and_unicode_forgiven": 52.52,
+   "WER_if_also_near_miss1_fixed": 44.07,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 18.1
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 39.58,
+   "CER_space_free": 41.5,
+   "WER": 74.16,
+   "word_errors_bucketed": 3518,
+   "buckets_pct_of_word_errors": {
+    "other": 85.5,
+    "near_miss1": 7.6,
+    "near_miss2": 6.3,
+    "space": 0.6,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 73.69,
+   "WER_if_also_near_miss1_fixed": 68.06,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 13.5
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 40.26,
+   "CER_space_free": 42.0,
+   "WER": 73.79,
+   "word_errors_bucketed": 20487,
+   "buckets_pct_of_word_errors": {
+    "other": 82.6,
+    "near_miss2": 6.5,
+    "near_miss1": 10.4,
+    "space": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 73.4,
+   "WER_if_also_near_miss1_fixed": 65.72,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 11.7
+  }
+ },
+ "experts ORACLE + dialect LM (L2)": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 38.21,
+   "CER_space_free": 40.06,
+   "WER": 71.6,
+   "word_errors_bucketed": 34069,
+   "buckets_pct_of_word_errors": {
+    "other": 82.6,
+    "near_miss1": 10.0,
+    "near_miss2": 6.7,
+    "space": 0.6,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 71.14,
+   "WER_if_also_near_miss1_fixed": 63.96,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 13.6
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 34.31,
+   "CER_space_free": 35.88,
+   "WER": 65.71,
+   "word_errors_bucketed": 3052,
+   "buckets_pct_of_word_errors": {
+    "other": 83.0,
+    "near_miss1": 8.7,
+    "near_miss2": 7.9,
+    "space": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 65.36,
+   "WER_if_also_near_miss1_fixed": 59.68,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 18.3
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 40.07,
+   "CER_space_free": 43.04,
+   "WER": 80.25,
+   "word_errors_bucketed": 5092,
+   "buckets_pct_of_word_errors": {
+    "other": 84.4,
+    "near_miss1": 8.5,
+    "near_miss2": 6.6,
+    "space": 0.4
+   },
+   "WER_if_space_and_unicode_forgiven": 79.94,
+   "WER_if_also_near_miss1_fixed": 73.08,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 16.1
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 24.91,
+   "CER_space_free": 26.0,
+   "WER": 54.02,
+   "word_errors_bucketed": 2206,
+   "buckets_pct_of_word_errors": {
+    "near_miss2": 8.9,
+    "near_miss1": 15.8,
+    "other": 73.1,
+    "space": 2.3
+   },
+   "WER_if_space_and_unicode_forgiven": 52.79,
+   "WER_if_also_near_miss1_fixed": 44.27,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 18.7
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 39.2,
+   "CER_space_free": 41.12,
+   "WER": 71.33,
+   "word_errors_bucketed": 3384,
+   "buckets_pct_of_word_errors": {
+    "other": 87.6,
+    "near_miss1": 6.7,
+    "near_miss2": 4.8,
+    "space": 0.8,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 70.76,
+   "WER_if_also_near_miss1_fixed": 65.98,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 13.9
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 40.26,
+   "CER_space_free": 42.01,
+   "WER": 73.24,
+   "word_errors_bucketed": 20335,
+   "buckets_pct_of_word_errors": {
+    "other": 82.3,
+    "near_miss2": 6.7,
+    "near_miss1": 10.5,
+    "space": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 72.86,
+   "WER_if_also_near_miss1_fixed": 65.15,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 11.8
+  }
+ },
+ "experts LEARNED + dialect LM (L2) [full system]": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 43.21,
+   "CER_space_free": 45.32,
+   "WER": 81.91,
+   "word_errors_bucketed": 38975,
+   "buckets_pct_of_word_errors": {
+    "other": 85.3,
+    "near_miss1": 8.3,
+    "near_miss2": 6.0,
+    "space": 0.3,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 81.63,
+   "WER_if_also_near_miss1_fixed": 74.82,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 12.1
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 34.67,
+   "CER_space_free": 36.28,
+   "WER": 66.35,
+   "word_errors_bucketed": 3082,
+   "buckets_pct_of_word_errors": {
+    "other": 83.5,
+    "near_miss1": 8.3,
+    "near_miss2": 7.8,
+    "space": 0.4
+   },
+   "WER_if_space_and_unicode_forgiven": 66.09,
+   "WER_if_also_near_miss1_fixed": 60.56,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 18.2
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 40.16,
+   "CER_space_free": 43.12,
+   "WER": 80.39,
+   "word_errors_bucketed": 5101,
+   "buckets_pct_of_word_errors": {
+    "other": 84.6,
+    "near_miss1": 8.5,
+    "near_miss2": 6.6,
+    "space": 0.4
+   },
+   "WER_if_space_and_unicode_forgiven": 80.11,
+   "WER_if_also_near_miss1_fixed": 73.29,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 16.0
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 28.08,
+   "CER_space_free": 29.4,
+   "WER": 62.27,
+   "word_errors_bucketed": 2543,
+   "buckets_pct_of_word_errors": {
+    "near_miss2": 9.6,
+    "near_miss1": 13.6,
+    "other": 75.5,
+    "space": 1.3
+   },
+   "WER_if_space_and_unicode_forgiven": 61.46,
+   "WER_if_also_near_miss1_fixed": 53.01,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 16.6
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 41.95,
+   "CER_space_free": 43.92,
+   "WER": 75.34,
+   "word_errors_bucketed": 3574,
+   "buckets_pct_of_word_errors": {
+    "other": 88.7,
+    "near_miss1": 6.0,
+    "near_miss2": 4.6,
+    "space": 0.7,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 74.77,
+   "WER_if_also_near_miss1_fixed": 70.28,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 13.3
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 47.76,
+   "CER_space_free": 49.89,
+   "WER": 88.88,
+   "word_errors_bucketed": 24675,
+   "buckets_pct_of_word_errors": {
+    "near_miss2": 5.5,
+    "other": 86.2,
+    "near_miss1": 8.1,
+    "space": 0.2
+   },
+   "WER_if_space_and_unicode_forgiven": 88.72,
+   "WER_if_also_near_miss1_fixed": 81.55,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 10.0
+  }
+ },
+ "experts CONFIDENCE-GATED (tau=1.01, fallback pool5_15k) greedy": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 39.9,
+   "CER_space_free": 41.56,
+   "WER": 77.77,
+   "word_errors_bucketed": 37002,
+   "buckets_pct_of_word_errors": {
+    "other": 84.5,
+    "near_miss1": 9.2,
+    "near_miss2": 5.7,
+    "space": 0.5,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 77.34,
+   "WER_if_also_near_miss1_fixed": 70.18,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 12.5
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 36.99,
+   "CER_space_free": 38.54,
+   "WER": 74.92,
+   "word_errors_bucketed": 3480,
+   "buckets_pct_of_word_errors": {
+    "other": 84.6,
+    "near_miss1": 8.9,
+    "near_miss2": 5.9,
+    "space": 0.7
+   },
+   "WER_if_space_and_unicode_forgiven": 74.42,
+   "WER_if_also_near_miss1_fixed": 67.79,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 16.8
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 41.5,
+   "CER_space_free": 44.26,
+   "WER": 85.11,
+   "word_errors_bucketed": 5400,
+   "buckets_pct_of_word_errors": {
+    "other": 87.2,
+    "near_miss1": 7.2,
+    "near_miss2": 5.3,
+    "space": 0.3
+   },
+   "WER_if_space_and_unicode_forgiven": 84.89,
+   "WER_if_also_near_miss1_fixed": 78.75,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 15.2
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 25.16,
+   "CER_space_free": 25.83,
+   "WER": 59.97,
+   "word_errors_bucketed": 2449,
+   "buckets_pct_of_word_errors": {
+    "near_miss1": 14.9,
+    "near_miss2": 10.0,
+    "other": 73.5,
+    "space": 1.6
+   },
+   "WER_if_space_and_unicode_forgiven": 59.01,
+   "WER_if_also_near_miss1_fixed": 50.07,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 16.1
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 43.26,
+   "CER_space_free": 44.67,
+   "WER": 82.95,
+   "word_errors_bucketed": 3935,
+   "buckets_pct_of_word_errors": {
+    "other": 90.4,
+    "near_miss1": 5.4,
+    "near_miss2": 3.8,
+    "space": 0.4
+   },
+   "WER_if_space_and_unicode_forgiven": 82.61,
+   "WER_if_also_near_miss1_fixed": 78.14,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 12.2
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 41.65,
+   "CER_space_free": 43.29,
+   "WER": 78.3,
+   "word_errors_bucketed": 21738,
+   "buckets_pct_of_word_errors": {
+    "near_miss1": 9.8,
+    "other": 84.0,
+    "near_miss2": 5.7,
+    "space": 0.5,
+    "unicode": 0.0
+   },
+   "WER_if_space_and_unicode_forgiven": 77.9,
+   "WER_if_also_near_miss1_fixed": 70.22,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 10.9
+  }
+ },
+ "experts CONFIDENCE-GATED (tau=1.01, fallback pool5_15k) + dialect LM (L2)": {
+  "all": {
+   "n_utts": 1281,
+   "CER": 39.37,
+   "CER_space_free": 41.32,
+   "WER": 76.4,
+   "word_errors_bucketed": 36354,
+   "buckets_pct_of_word_errors": {
+    "other": 81.7,
+    "near_miss2": 6.7,
+    "near_miss1": 11.0,
+    "space": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 76.04,
+   "WER_if_also_near_miss1_fixed": 67.6,
+   "ref_word_OOV_rate": 10.75,
+   "errors_on_OOV_ref_words_pct": 12.7
+  },
+  "bsl": {
+   "n_utts": 101,
+   "CER": 34.15,
+   "CER_space_free": 35.99,
+   "WER": 65.96,
+   "word_errors_bucketed": 3064,
+   "buckets_pct_of_word_errors": {
+    "other": 81.0,
+    "near_miss1": 9.8,
+    "near_miss2": 8.6,
+    "space": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 65.62,
+   "WER_if_also_near_miss1_fixed": 59.14,
+   "ref_word_OOV_rate": 14.34,
+   "errors_on_OOV_ref_words_pct": 18.4
+  },
+  "ctg": {
+   "n_utts": 175,
+   "CER": 38.39,
+   "CER_space_free": 41.22,
+   "WER": 77.84,
+   "word_errors_bucketed": 4939,
+   "buckets_pct_of_word_errors": {
+    "other": 83.3,
+    "near_miss2": 6.8,
+    "near_miss1": 9.4,
+    "space": 0.4
+   },
+   "WER_if_space_and_unicode_forgiven": 77.49,
+   "WER_if_also_near_miss1_fixed": 70.15,
+   "ref_word_OOV_rate": 13.25,
+   "errors_on_OOV_ref_words_pct": 16.5
+  },
+  "hbj": {
+   "n_utts": 113,
+   "CER": 23.86,
+   "CER_space_free": 24.91,
+   "WER": 54.26,
+   "word_errors_bucketed": 2216,
+   "buckets_pct_of_word_errors": {
+    "near_miss1": 16.5,
+    "near_miss2": 10.2,
+    "other": 71.3,
+    "space": 2.0
+   },
+   "WER_if_space_and_unicode_forgiven": 53.18,
+   "WER_if_also_near_miss1_fixed": 44.25,
+   "ref_word_OOV_rate": 11.63,
+   "errors_on_OOV_ref_words_pct": 17.9
+  },
+  "sdp": {
+   "n_utts": 130,
+   "CER": 40.52,
+   "CER_space_free": 42.47,
+   "WER": 73.69,
+   "word_errors_bucketed": 3496,
+   "buckets_pct_of_word_errors": {
+    "other": 85.8,
+    "near_miss1": 8.2,
+    "near_miss2": 5.6,
+    "space": 0.5
+   },
+   "WER_if_space_and_unicode_forgiven": 73.33,
+   "WER_if_also_near_miss1_fixed": 67.33,
+   "ref_word_OOV_rate": 10.69,
+   "errors_on_OOV_ref_words_pct": 13.6
+  },
+  "syl": {
+   "n_utts": 762,
+   "CER": 42.56,
+   "CER_space_free": 44.46,
+   "WER": 81.54,
+   "word_errors_bucketed": 22639,
+   "buckets_pct_of_word_errors": {
+    "other": 81.9,
+    "near_miss2": 6.3,
+    "near_miss1": 11.5,
+    "space": 0.3
+   },
+   "WER_if_space_and_unicode_forgiven": 81.28,
+   "WER_if_also_near_miss1_fixed": 71.92,
+   "ref_word_OOV_rate": 9.47,
+   "errors_on_OOV_ref_words_pct": 10.5
+  }
+ }
+}

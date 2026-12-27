@@ -1,0 +1,50 @@
+[
+ {
+  "adapter": "adapter_pool_3k_step_3000.pt",
+  "set": "dev",
+  "n": 707,
+  "cer": 35.12,
+  "wer": 75.89,
+  "empty": 1
+ },
+ {
+  "adapter": "adapter_pool_3k_step_3000.pt",
+  "set": "test_ctg",
+  "n": 175,
+  "cer": 44.33,
+  "wer": 88.12,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_pool_3k_step_3000.pt",
+  "set": "test_syl",
+  "n": 762,
+  "cer": 43.12,
+  "wer": 81.53,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_pool_3k_step_3000.pt",
+  "set": "test_hbj",
+  "n": 113,
+  "cer": 27.18,
+  "wer": 65.84,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_pool_3k_step_3000.pt",
+  "set": "test_sdp",
+  "n": 130,
+  "cer": 46.11,
+  "wer": 86.72,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_pool_3k_step_3000.pt",
+  "set": "test_bsl",
+  "n": 101,
+  "cer": 39.62,
+  "wer": 78.6,
+  "empty": 0
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "adapter": "adapter_residual_hbj_seed7_step_1000.pt",
+  "set": "dev",
+  "n": 94,
+  "cer": 25.97,
+  "wer": 61.86,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_residual_hbj_seed7_step_1000.pt",
+  "set": "test_hbj",
+  "n": 113,
+  "cer": 24.62,
+  "wer": 58.81,
+  "empty": 0
+ }
+]

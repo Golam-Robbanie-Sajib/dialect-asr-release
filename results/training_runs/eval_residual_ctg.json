@@ -1,0 +1,18 @@
+[
+ {
+  "adapter": "adapter_residual_ctg_step_1000.pt",
+  "set": "dev",
+  "n": 140,
+  "cer": 31.78,
+  "wer": 72.83,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_residual_ctg_step_1000.pt",
+  "set": "test_ctg",
+  "n": 175,
+  "cer": 41.22,
+  "wer": 84.74,
+  "empty": 0
+ }
+]

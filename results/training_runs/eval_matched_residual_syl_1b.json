@@ -1,0 +1,18 @@
+[
+ {
+  "adapter": "adapter_matched_residual_syl_1b_step_5000.pt",
+  "set": "dev",
+  "n": 290,
+  "cer": 28.77,
+  "wer": 62.08,
+  "empty": 0
+ },
+ {
+  "adapter": "adapter_matched_residual_syl_1b_step_5000.pt",
+  "set": "test_syl",
+  "n": 762,
+  "cer": 38.86,
+  "wer": 73.34,
+  "empty": 0
+ }
+]

@@ -1,0 +1,957 @@
+{
+ "rows": [
+  {
+   "run": "ben10gate",
+   "seen_system": "base (zero-shot) greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    81.2,
+    97.71
+   ],
+   "unseen_system": "base greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    81.43,
+    96.28
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    81.29,
+    97.14
+   ]
+  },
+  {
+   "run": "ben10gate",
+   "seen_system": "base (zero-shot) + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    72.33,
+    114.11
+   ],
+   "unseen_system": "base pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    62.5,
+    98.05
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    68.46,
+    107.77
+   ]
+  },
+  {
+   "run": "ben10gate",
+   "seen_system": "pool5 greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    41.84,
+    81.29
+   ],
+   "unseen_system": "pool5 greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    37.26,
+    76.48
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    40.03,
+    79.39
+   ]
+  },
+  {
+   "run": "ben10gate",
+   "seen_system": "pool5 + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    39.07,
+    72.52
+   ],
+   "unseen_system": "pool5 pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.67,
+    70.56
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    38.13,
+    71.75
+   ]
+  },
+  {
+   "run": "ben10gate",
+   "seen_system": "pool5 + routed dialect LM (LM-only routing)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    40.97,
+    78.11
+   ],
+   "unseen_system": "pool5 pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.67,
+    70.56
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    39.28,
+    75.13
+   ]
+  },
+  {
+   "run": "ben10gate",
+   "seen_system": "pool5_15k greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    39.9,
+    77.77
+   ],
+   "unseen_system": "pool5_15k greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.59,
+    75.49
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    38.59,
+    76.87
+   ]
+  },
+  {
+   "run": "ben10gate",
+   "seen_system": "pool5_15k + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.79,
+    71.16
+   ],
+   "unseen_system": "pool5_15k pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    35.76,
+    70.26
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    36.99,
+    70.8
+   ]
+  },
+  {
+   "run": "ben10gate",
+   "seen_system": "pool5_15k + routed dialect LM (LM-only routing)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    39.37,
+    76.4
+   ],
+   "unseen_system": "pool5_15k pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    35.76,
+    70.26
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    37.95,
+    73.98
+   ]
+  },
+  {
+   "run": "ben10gate",
+   "seen_system": "experts ORACLE greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    41.34,
+    80.75
+   ],
+   "unseen_system": "routed greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    38.15,
+    77.82
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    40.08,
+    79.6
+   ]
+  },
+  {
+   "run": "ben10gate",
+   "seen_system": "experts LEARNED greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    44.72,
+    85.42
+   ],
+   "unseen_system": "routed greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    38.15,
+    77.82
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    42.13,
+    82.42
+   ]
+  },
+  {
+   "run": "ben10gate",
+   "seen_system": "experts ORACLE + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    38.23,
+    72.34
+   ],
+   "unseen_system": "routed pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.41,
+    71.15
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    37.51,
+    71.87
+   ]
+  },
+  {
+   "run": "ben10gate",
+   "seen_system": "experts ORACLE + dialect LM (L2)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    38.21,
+    71.6
+   ],
+   "unseen_system": "routed pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.41,
+    71.15
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    37.5,
+    71.42
+   ]
+  },
+  {
+   "run": "ben10gate",
+   "seen_system": "experts LEARNED + dialect LM (L2) [full system]",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    43.21,
+    81.91
+   ],
+   "unseen_system": "routed pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.41,
+    71.15
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    40.53,
+    77.66
+   ]
+  },
+  {
+   "run": "ben10gate",
+   "seen_system": "experts CONFIDENCE-GATED (tau=1.01, fallback pool5_15k) greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    39.9,
+    77.77
+   ],
+   "unseen_system": "gated(tau=1.01) greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.59,
+    75.49
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    38.59,
+    76.87
+   ]
+  },
+  {
+   "run": "ben10gate",
+   "seen_system": "experts CONFIDENCE-GATED (tau=1.01, fallback pool5_15k) + dialect LM (L2)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    39.37,
+    76.4
+   ],
+   "unseen_system": "gated(tau=1.01) pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    35.76,
+    70.26
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    37.95,
+    73.98
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "base (zero-shot) greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    81.2,
+    97.71
+   ],
+   "unseen_system": "base greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    81.43,
+    96.28
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    81.29,
+    97.14
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "base (zero-shot) + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    72.33,
+    114.11
+   ],
+   "unseen_system": "base pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    62.5,
+    98.05
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    68.46,
+    107.77
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "pool5_15k greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    39.9,
+    77.77
+   ],
+   "unseen_system": "pool5_15k greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.59,
+    75.49
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    38.59,
+    76.87
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "pool5_15k + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.79,
+    71.16
+   ],
+   "unseen_system": "pool5_15k pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    35.76,
+    70.26
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    36.99,
+    70.8
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "pool5_15k + routed dialect LM (LM-only routing)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.68,
+    70.5
+   ],
+   "unseen_system": "pool5_15k pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    35.76,
+    70.26
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    36.93,
+    70.41
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "soft greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    41.49,
+    80.94
+   ],
+   "unseen_system": "soft greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    37.35,
+    76.9
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    39.86,
+    79.34
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "soft + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    38.45,
+    72.66
+   ],
+   "unseen_system": "soft pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    35.72,
+    70.37
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    37.37,
+    71.75
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "soft + routed dialect LM (LM-only routing)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    38.52,
+    72.62
+   ],
+   "unseen_system": "soft pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    35.72,
+    70.37
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    37.41,
+    71.73
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "rs12full greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    38.72,
+    76.71
+   ],
+   "unseen_system": "rs12full greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    33.57,
+    71.57
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    36.69,
+    74.68
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "rs12full + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    35.62,
+    66.1
+   ],
+   "unseen_system": "rs12full pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    31.47,
+    62.79
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    33.99,
+    64.79
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "rs12full + routed dialect LM (LM-only routing)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    35.64,
+    66.13
+   ],
+   "unseen_system": "rs12full pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    31.47,
+    62.79
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    34.0,
+    64.81
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "experts ORACLE greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    41.34,
+    80.75
+   ],
+   "unseen_system": "routed greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    38.15,
+    77.82
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    40.08,
+    79.6
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "experts LEARNED greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    41.58,
+    81.11
+   ],
+   "unseen_system": "routed greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    38.15,
+    77.82
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    40.22,
+    79.81
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "experts ORACLE + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    38.23,
+    72.34
+   ],
+   "unseen_system": "routed pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.41,
+    71.15
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    37.51,
+    71.87
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "experts ORACLE + dialect LM (L2)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    38.21,
+    71.6
+   ],
+   "unseen_system": "routed pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.41,
+    71.15
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    37.5,
+    71.42
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "experts LEARNED + dialect LM (L2) [full system]",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    38.6,
+    72.34
+   ],
+   "unseen_system": "routed pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.41,
+    71.15
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    37.74,
+    71.87
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "experts CONFIDENCE-GATED (tau=1.01, fallback pool5_15k) greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    39.9,
+    77.77
+   ],
+   "unseen_system": "gated(tau=1.01) greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.59,
+    75.49
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    38.59,
+    76.87
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "experts CONFIDENCE-GATED (tau=1.01, fallback pool5_15k) + dialect LM (L2)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.68,
+    70.5
+   ],
+   "unseen_system": "gated(tau=1.01) pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    35.76,
+    70.26
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    36.93,
+    70.41
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "experts ORACLE + dialect LM +RS12 text (L2r)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.99,
+    70.63
+   ],
+   "unseen_system": "routed pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.41,
+    71.15
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    37.37,
+    70.83
+   ]
+  },
+  {
+   "run": "fusedgate",
+   "seen_system": "experts LEARNED + dialect LM +RS12 text (L2r)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    38.41,
+    71.37
+   ],
+   "unseen_system": "routed pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.41,
+    71.15
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    37.62,
+    71.28
+   ]
+  },
+  {
+   "run": "ss",
+   "seen_system": "base (zero-shot) greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    81.2,
+    97.71
+   ],
+   "unseen_system": "base greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    81.43,
+    96.28
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    81.29,
+    97.14
+   ]
+  },
+  {
+   "run": "ss",
+   "seen_system": "base (zero-shot) + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    72.33,
+    114.11
+   ],
+   "unseen_system": "base pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    62.5,
+    98.05
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    68.46,
+    107.77
+   ]
+  },
+  {
+   "run": "ss",
+   "seen_system": "pool5_15k greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    39.9,
+    77.77
+   ],
+   "unseen_system": "pool5_15k greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.59,
+    75.49
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    38.59,
+    76.87
+   ]
+  },
+  {
+   "run": "ss",
+   "seen_system": "pool5_15k + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.79,
+    71.16
+   ],
+   "unseen_system": "pool5_15k pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    35.76,
+    70.26
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    36.99,
+    70.8
+   ]
+  },
+  {
+   "run": "ss",
+   "seen_system": "pool5_15k + routed dialect LM (LM-only routing)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.68,
+    70.5
+   ],
+   "unseen_system": "pool5_15k pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    35.76,
+    70.26
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    36.93,
+    70.41
+   ]
+  },
+  {
+   "run": "ss",
+   "seen_system": "experts ORACLE greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    39.57,
+    77.26
+   ],
+   "unseen_system": "routed greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    38.15,
+    77.82
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    39.01,
+    77.49
+   ]
+  },
+  {
+   "run": "ss",
+   "seen_system": "experts LEARNED greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    39.63,
+    77.39
+   ],
+   "unseen_system": "routed greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    38.15,
+    77.82
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    39.04,
+    77.56
+   ]
+  },
+  {
+   "run": "ss",
+   "seen_system": "experts ORACLE + pooled LM (L1)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.48,
+    70.79
+   ],
+   "unseen_system": "routed pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.41,
+    71.15
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    37.06,
+    70.93
+   ]
+  },
+  {
+   "run": "ss",
+   "seen_system": "experts ORACLE + dialect LM (L2)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.47,
+    69.92
+   ],
+   "unseen_system": "routed pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.41,
+    71.15
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    37.05,
+    70.4
+   ]
+  },
+  {
+   "run": "ss",
+   "seen_system": "experts LEARNED + dialect LM (L2) [full system]",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.67,
+    70.53
+   ],
+   "unseen_system": "routed pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.41,
+    71.15
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    37.17,
+    70.77
+   ]
+  },
+  {
+   "run": "ss",
+   "seen_system": "experts CONFIDENCE-GATED (tau=0.7, fallback pool5_15k) greedy",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    39.62,
+    77.37
+   ],
+   "unseen_system": "gated(tau=1.01) greedy",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    36.59,
+    75.49
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    38.43,
+    76.63
+   ]
+  },
+  {
+   "run": "ss",
+   "seen_system": "experts CONFIDENCE-GATED (tau=0.7, fallback pool5_15k) + dialect LM (L2)",
+   "seen5_n": 1281,
+   "seen5_cer_wer": [
+    37.67,
+    70.54
+   ],
+   "unseen_system": "gated(tau=1.01) pooledLM",
+   "unseen7_n": 845,
+   "unseen7_cer_wer": [
+    35.76,
+    70.26
+   ],
+   "all12_n": 2126,
+   "all12_cer_wer": [
+    36.92,
+    70.43
+   ]
+  }
+ ],
+ "reference_points": {
+  "BRDialect (BanglaTalk, BLP 2025), Ben-10 train, RegSpeech12 test 12 regions": {
+   "wer": 74.1,
+   "cer": 40.6
+  },
+  "Whisper-medium-Bengali (same table)": {
+   "wer": 84.6,
+   "cer": 56.2
+  },
+  "cykyy/bn-regional-asr-300m model card (RegSpeech12 train, full fine-tune; decoding not stated)": {
+   "wer": 73.5
+  }
+ }
+}
