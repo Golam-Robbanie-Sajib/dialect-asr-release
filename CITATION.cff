@@ -3,7 +3,7 @@ message: If you use this code, please cite it as below.
 type: software
 title: Shared and dialect-specific low-rank adapters with a variety gate for Bangla regional speech recognition
 authors:
-  - family-names: Sajib
-    given-names: Golam Robbanie
+  - family-names: Robbanie
+    given-names: Golam
 license: Apache-2.0
 repository-code: https://github.com/Golam-Robbanie-Sajib/dialect-asr-release
