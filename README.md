@@ -106,7 +106,7 @@ The original scripts used short names, and the result files keep them.
 
 ## How the numbers are computed
 
-- References are normalised when the data is prepared (`dialect_asr/text.py`). The systems' outputs are scored as they come out, without that step. Script 24 is the exception: it normalises both, so its overall scores differ slightly from the other tables.
+- References are normalised when the data is prepared (`dialect_asr/text.py`). The systems' outputs are scored as they come out, without that step. There are two exceptions, and both change the overall scores slightly. Scripts 15 and 16 merge repeated spaces in the outputs (Table 5). Script 24 normalises references and outputs (Table 8).
 - Language models are trained on Ben-10 training transcripts only, for every family. Sentences that occur in a dev or test set are left out.
 - The language-model weights of `ben10_experts` and of the 1B systems were tuned on their own dev outputs. `ben10_soft`, `ben10_residual` and `matched_300m` reuse the weights tuned for `ben10_experts` (`frozen` in `configs/eval_families.yaml`).
 - `LEARNED` rows use the gate's decision for every clip. Only the `CONFIDENCE-GATED` rows apply the confidence threshold.
