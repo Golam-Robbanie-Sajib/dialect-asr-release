@@ -1,4 +1,5 @@
 """Character and word error rates, and the paired bootstrap."""
+
 import numpy as np
 from rapidfuzz.distance import Levenshtein
 

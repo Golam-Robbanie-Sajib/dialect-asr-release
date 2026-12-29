@@ -1,11 +1,12 @@
 """Output labels of the tokenizer, greedy decoding, and the label set used with the character LMs."""
+
 import glob
 import json
 import os
 
 import numpy as np
 
-SPECIAL = {1: "\u0001", 2: "\u0002", 3: "\u0003"}   # placeholders for the special tokens, removed after decoding
+SPECIAL = {1: "\u0001", 2: "\u0002", 3: "\u0003"}  # placeholders for the special tokens, removed after decoding
 WORD_START = "▁"
 
 
@@ -14,10 +15,14 @@ def tokenizer_file():
     env = os.environ.get("OMNIASR_TOKENIZER")
     if env:
         return env
-    hits = [f for f in glob.glob(os.path.expanduser("~/.cache/fairseq2/assets/**/*written_v2*"), recursive=True)
-            if os.path.isfile(f)]
+    hits = [
+        f
+        for f in glob.glob(os.path.expanduser("~/.cache/fairseq2/assets/**/*written_v2*"), recursive=True)
+        if os.path.isfile(f)
+    ]
     if not hits:
         from fairseq2.data.tokenizers import load_tokenizer
+
         load_tokenizer("omniASR_tokenizer_written_v2")
         return tokenizer_file()
     return sorted(hits)[0]
@@ -28,6 +33,7 @@ def read_pieces(path=None):
     if str(path).endswith(".json"):
         return json.load(open(path, encoding="utf-8"))
     import sentencepiece as spm
+
     sp = spm.SentencePieceProcessor()
     sp.load(str(path))
     return [sp.id_to_piece(i) for i in range(sp.get_piece_size())]

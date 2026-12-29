@@ -1,4 +1,5 @@
 """Dialect codes, folder layout and config files. Every path hangs off one working folder."""
+
 import json
 import os
 from pathlib import Path
@@ -13,9 +14,18 @@ DIALECTS = ["ctg", "syl", "hbj", "sdp", "bsl"]
 # RegSpeech12 regions that no model in the paper's main system was trained on.
 UNSEEN = ["rgp", "nkl", "nrl", "kgj", "cml", "tgl", "nsd"]
 NAMES = {
-    "ctg": "Chittagong", "syl": "Sylhet", "hbj": "Habiganj", "sdp": "Sandwip", "bsl": "Barishal",
-    "rgp": "Rangpur", "nkl": "Noakhali", "nrl": "Narail", "kgj": "Kishoreganj", "cml": "Comilla",
-    "tgl": "Tangail", "nsd": "Narsingdi",
+    "ctg": "Chittagong",
+    "syl": "Sylhet",
+    "hbj": "Habiganj",
+    "sdp": "Sandwip",
+    "bsl": "Barishal",
+    "rgp": "Rangpur",
+    "nkl": "Noakhali",
+    "nrl": "Narail",
+    "kgj": "Kishoreganj",
+    "cml": "Comilla",
+    "tgl": "Tangail",
+    "nsd": "Narsingdi",
 }
 # Clip counts of the paper's data (after filtering). The scoring scripts refuse to run on anything else.
 EXPECTED = {
@@ -26,7 +36,7 @@ EXPECTED = {
 
 BACKBONE_300M = "omniASR_CTC_300M_v2"
 BACKBONE_1B = "omniASR_CTC_1B_v2"
-N_ADAPTED = {BACKBONE_300M: 96, BACKBONE_1B: 192}   # self-attention projections that get an adapter
+N_ADAPTED = {BACKBONE_300M: 96, BACKBONE_1B: 192}  # self-attention projections that get an adapter
 
 
 def data_dir(name):

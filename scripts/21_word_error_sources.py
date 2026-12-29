@@ -8,6 +8,7 @@
   other       further away
 Also: how many reference words never occur in the LM text. Output: work/eval/word_error_sources_<family>.json
 """
+
 import json
 import sys
 import unicodedata
@@ -74,19 +75,27 @@ def analyse(pairs, vocabulary):
                 cause["space"] += n
             elif tag == "replace" and len(R) == len(H):
                 for x, y in zip(cr, ch):
-                    cause[{0: "unicode", 1: "near_miss1", 2: "near_miss2"}.get(Levenshtein.distance(x, y), "other")] += 1
+                    cause[
+                        {0: "unicode", 1: "near_miss1", 2: "near_miss2"}.get(Levenshtein.distance(x, y), "other")
+                    ] += 1
             else:
                 cause["other"] += n
             oov_errors += sum(w not in vocabulary for w in R)
     n_errors = sum(cause.values())
     total = max(n_errors, 1)
     forgiven = we - cause["space"] - cause["unicode"]
-    return {"n_utts": len(pairs), "CER": round(100 * ce / cn, 2), "CER_space_free": round(100 * se / sn, 2),
-            "WER": round(100 * we / wn, 2), "word_errors_bucketed": n_errors,
-            "buckets_pct_of_word_errors": {k: round(100 * v / total, 1) for k, v in cause.items()},
-            "WER_if_space_and_unicode_forgiven": round(100 * forgiven / wn, 2),
-            "WER_if_also_near_miss1_fixed": round(100 * (forgiven - cause["near_miss1"]) / wn, 2),
-            "ref_word_OOV_rate": round(100 * oov / wn, 2), "errors_on_OOV_ref_words_pct": round(100 * oov_errors / total, 1)}
+    return {
+        "n_utts": len(pairs),
+        "CER": round(100 * ce / cn, 2),
+        "CER_space_free": round(100 * se / sn, 2),
+        "WER": round(100 * we / wn, 2),
+        "word_errors_bucketed": n_errors,
+        "buckets_pct_of_word_errors": {k: round(100 * v / total, 1) for k, v in cause.items()},
+        "WER_if_space_and_unicode_forgiven": round(100 * forgiven / wn, 2),
+        "WER_if_also_near_miss1_fixed": round(100 * (forgiven - cause["near_miss1"]) / wn, 2),
+        "ref_word_OOV_rate": round(100 * oov / wn, 2),
+        "errors_on_OOV_ref_words_pct": round(100 * oov_errors / total, 1),
+    }
 
 
 def main():

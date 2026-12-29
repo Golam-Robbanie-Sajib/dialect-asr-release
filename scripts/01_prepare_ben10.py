@@ -5,6 +5,7 @@
 
 Writes work/data/ben10-<dialect> and the pooled work/data/ben10-pool5.
 """
+
 import argparse
 import sys
 from collections import Counter
@@ -19,8 +20,13 @@ from dialect_asr.text import norm_bn
 
 SEED, DEV_FRACTION = 42, 0.1
 MIN_SECONDS = {"train": 2, "dev": 3}
-DISTRICT = {"ctg": ["chittagong", "chattogram", "ctg"], "syl": ["sylhet"], "hbj": ["habiganj", "hobiganj"],
-            "sdp": ["sandwip", "sondwip", "sandip"], "bsl": ["barishal", "barisal"]}
+DISTRICT = {
+    "ctg": ["chittagong", "chattogram", "ctg"],
+    "syl": ["sylhet"],
+    "hbj": ["habiganj", "hobiganj"],
+    "sdp": ["sandwip", "sondwip", "sandip"],
+    "bsl": ["barishal", "barisal"],
+}
 
 
 def dialect_of(district):
@@ -35,8 +41,11 @@ def main():
     root = args.ben10
     if root is None:
         from huggingface_hub import snapshot_download
+
         root = WORK / "downloads" / "ben10"
-        snapshot_download(repo_id="bengaliAI/Ben-10", repo_type="dataset", local_dir=str(root), allow_patterns=["train/**"])
+        snapshot_download(
+            repo_id="bengaliAI/Ben-10", repo_type="dataset", local_dir=str(root), allow_patterns=["train/**"]
+        )
     table = pd.read_csv(sorted(root.glob("train/**/train.csv"))[0])
     table["dialect"] = table["district"].map(dialect_of)
     audio = {p.name: p for p in root.glob("train/**/*") if p.suffix.lower() in (".wav", ".flac", ".mp3")}
@@ -52,7 +61,8 @@ def main():
                 path = audio.get(str(r["file_name"]).strip())
                 try:
                     w = load16k(path) if path else None
-                except Exception:
+                except Exception as error:  # one broken file must not stop the export
+                    print(f"cannot read {path}: {error}", flush=True)
                     w = None
                 text = norm_bn(r["transcripts"])
                 if w is None:
@@ -71,8 +81,10 @@ def main():
             note = "" if len(rows) == EXPECTED[split][d] else f"  WARNING: the paper has {EXPECTED[split][d]}"
             print(f"{d} {split}: {len(rows)} clips, {seconds / 3600:.2f} h, dropped {dict(dropped)}{note}", flush=True)
         write_summary(data_dir(f"ben10-{d}"), summary)
-    write_summary(data_dir("ben10-pool5"),
-                  [("ben10", s, sum(n for n, _ in v), sum(sec for _, sec in v)) for s, v in pooled.items()])
+    write_summary(
+        data_dir("ben10-pool5"),
+        [("ben10", s, sum(n for n, _ in v), sum(sec for _, sec in v)) for s, v in pooled.items()],
+    )
 
 
 if __name__ == "__main__":

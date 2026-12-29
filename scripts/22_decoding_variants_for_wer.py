@@ -10,6 +10,7 @@ All choices are made on Ben-10 dev by WER; a variant may cost at most 0.5 points
   A4  the best 16 results of A0 re-ranked with the word 3-gram
 Needs KenLM built with KENLM_MAX_ORDER of 8 or more (setup/kenlm.sh). Output: work/eval/decoding_variants.json
 """
+
 import json
 import math
 import multiprocessing as mp
@@ -34,8 +35,11 @@ C = pickle.load(open(SOURCE / "final_cache.pkl", "rb"))
 D, REFS, SPARSE = C["D"], C["REFS"], C["SPARSE"]
 FROZEN = json.load(open(SOURCE / "frozen_configs.json"))
 MODELS = {"pool5_15k": lambda d: "pool5_15k", "expert": lambda d: d}
-GRID = {"char6": ([0.4, 0.6, 0.8, 1.0], [0.5, 1.5, 2.5, 3.5]), "char8": ([0.4, 0.6, 0.8, 1.0], [0.5, 1.5, 2.5, 3.5]),
-        "word3": ([0.3, 0.5, 0.8, 1.2], [0.0, 1.0, 2.0, 3.0])}
+GRID = {
+    "char6": ([0.4, 0.6, 0.8, 1.0], [0.5, 1.5, 2.5, 3.5]),
+    "char8": ([0.4, 0.6, 0.8, 1.0], [0.5, 1.5, 2.5, 3.5]),
+    "word3": ([0.3, 0.5, 0.8, 1.2], [0.0, 1.0, 2.0, 3.0]),
+}
 CER_ALLOWANCE, RERANK = 0.5, 16
 
 labels = Labels(read_pieces())
@@ -64,12 +68,15 @@ _decoder = {}
 
 def _decode(task):
     from pyctcdecode import build_ctcdecoder
+
     (m, d, s, kind, a, b, beams), clips = task
     if (kind, d, a, b) not in _decoder:
         _decoder.clear()
         _decoder[(kind, d, a, b)] = (
             build_ctcdecoder(word_labels, kenlm_model_path=LM[(kind, d)], unigrams=LEXICON[d], alpha=a, beta=b)
-            if kind == "word3" else build_ctcdecoder(vocab.decoder_labels, kenlm_model_path=LM[(kind, d)], alpha=a, beta=b))
+            if kind == "word3"
+            else build_ctcdecoder(vocab.decoder_labels, kenlm_model_path=LM[(kind, d)], alpha=a, beta=b)
+        )
     dec, out = _decoder[(kind, d, a, b)], []
     for i in clips:
         x = vocab.dense(*SPARSE[(m, d, s)][i])
@@ -85,8 +92,12 @@ MEMO = {}
 
 
 def run(keys):
-    tasks = [(k, list(range(i, min(i + 8, len(REFS[k[1:3]]))))) for k in dict.fromkeys(keys) if k not in MEMO
-             for i in range(0, len(REFS[k[1:3]]), 8)]
+    tasks = [
+        (k, list(range(i, min(i + 8, len(REFS[k[1:3]])))))
+        for k in dict.fromkeys(keys)
+        if k not in MEMO
+        for i in range(0, len(REFS[k[1:3]]), 8)
+    ]
     if tasks:
         tasks.sort(key=lambda t: (t[0][3], t[0][1], t[0][4], t[0][5]))
         with mp.get_context("fork").Pool(WORKERS) as pool:
@@ -119,7 +130,17 @@ rows, test_texts = [], {}
 def record(model, d, arm, setting, hyps):
     for s in ("dev", "test"):
         w, c = wer_cer(d, s, hyps[s])
-        rows.append({"model": model, "dialect": d, "arm": arm, "split": s, "setting": list(setting), "wer": round(w, 2), "cer": round(c, 2)})
+        rows.append(
+            {
+                "model": model,
+                "dialect": d,
+                "arm": arm,
+                "split": s,
+                "setting": list(setting),
+                "wer": round(w, 2),
+                "cer": round(c, 2),
+            }
+        )
     test_texts[(model, arm, d)] = hyps["test"]
     print(f"{model:>9} {d} {arm:<18} test WER {w:.2f} CER {c:.2f}", flush=True)
 
@@ -129,9 +150,13 @@ for name, model_of in MODELS.items():
         m = model_of(d)
         a0 = tuple(FROZEN["L2"][d] if name == "expert" else FROZEN["L2_pooled"][f"pool5_15k|{d}"])
         limit = wer_cer(d, "dev", texts(m, d, "dev", "char6", a0))[1] + CER_ALLOWANCE
-        arms = {"A0_c6_cerTuned": ("char6", a0), "A1_c6_werTuned": ("char6", tune(m, d, "char6", limit)),
-                "A2_c8_werTuned": ("char8", tune(m, d, "char8", limit)), "A3_word3": ("word3", tune(m, d, "word3", limit)),
-                "A3_word3_noCERcap": ("word3", tune(m, d, "word3", None))}
+        arms = {
+            "A0_c6_cerTuned": ("char6", a0),
+            "A1_c6_werTuned": ("char6", tune(m, d, "char6", limit)),
+            "A2_c8_werTuned": ("char8", tune(m, d, "char8", limit)),
+            "A3_word3": ("word3", tune(m, d, "word3", limit)),
+            "A3_word3_noCERcap": ("word3", tune(m, d, "word3", None)),
+        }
         for arm, (kind, ab) in arms.items():
             if ab is not None:
                 record(name, d, arm, ab, {s: texts(m, d, s, kind, ab) for s in ("dev", "test")})
@@ -140,31 +165,53 @@ for name, model_of in MODELS.items():
         def rerank(s, lam, mu):
             out = []
             for candidates in beams[s]:
-                value = [x[1] + lam * math.log(10) * WORD_LM[d].score(x[0], bos=True, eos=True) + mu * len(x[0].split())
-                         for x in candidates]
+                value = [
+                    x[1] + lam * math.log(10) * WORD_LM[d].score(x[0], bos=True, eos=True) + mu * len(x[0].split())
+                    for x in candidates
+                ]
                 out.append(candidates[int(np.argmax(value))][0] if candidates else "")
             return out
-        grid = {(l, u): wer_cer(d, "dev", rerank("dev", l, u)) for l in (0.0, 0.1, 0.2, 0.4, 0.8) for u in (-1.0, 0.0, 1.0, 2.0)}
+
+        grid = {
+            (l, u): wer_cer(d, "dev", rerank("dev", l, u))
+            for l in (0.0, 0.1, 0.2, 0.4, 0.8)
+            for u in (-1.0, 0.0, 1.0, 2.0)
+        }
         grid = {k: v for k, v in grid.items() if v[1] <= limit} or {(0.0, 0.0): grid[(0.0, 0.0)]}
         lam_mu = min(grid, key=grid.get)
         record(name, d, "A4_rescore_word3", lam_mu, {s: rerank(s, *lam_mu) for s in ("dev", "test")})
 
 
 def pooled(name, arm):
-    return np.concatenate([np.stack(utt_stats(REFS[(d, "test")], test_texts[(name, arm, d)]), 1) for d in D]).astype(float)
+    return np.concatenate([np.stack(utt_stats(REFS[(d, "test")], test_texts[(name, arm, d)]), 1) for d in D]).astype(
+        float
+    )
 
 
 result, rng = [], np.random.RandomState(0)
 for name in MODELS:
     base = pooled(name, "A0_c6_cerTuned")
     idx = rng.randint(0, len(base), (2000, len(base)))
-    for arm in ("A0_c6_cerTuned", "A1_c6_werTuned", "A2_c8_werTuned", "A3_word3", "A3_word3_noCERcap", "A4_rescore_word3"):
+    for arm in (
+        "A0_c6_cerTuned",
+        "A1_c6_werTuned",
+        "A2_c8_werTuned",
+        "A3_word3",
+        "A3_word3_noCERcap",
+        "A4_rescore_word3",
+    ):
         if any((name, arm, d) not in test_texts for d in D):
-            continue            # no setting inside the CER limit for at least one dialect
+            continue  # no setting inside the CER limit for at least one dialect
         x = pooled(name, arm)
         diff = 100 * (x[idx, 2].sum(1) / x[idx, 3].sum(1) - base[idx, 2].sum(1) / base[idx, 3].sum(1))
-        result.append({"model": name, "arm": arm, "test_WER": round(100 * x[:, 2].sum() / x[:, 3].sum(), 2),
-                       "test_CER": round(100 * x[:, 0].sum() / x[:, 1].sum(), 2),
-                       "dWER_vs_A0_CI95": [round(float(np.percentile(diff, q)), 2) for q in (2.5, 97.5)]})
+        result.append(
+            {
+                "model": name,
+                "arm": arm,
+                "test_WER": round(100 * x[:, 2].sum() / x[:, 3].sum(), 2),
+                "test_CER": round(100 * x[:, 0].sum() / x[:, 1].sum(), 2),
+                "dWER_vs_A0_CI95": [round(float(np.percentile(diff, q)), 2) for q in (2.5, 97.5)],
+            }
+        )
         print(result[-1], flush=True)
 json.dump({"rows": rows, "summary": result}, open(eval_dir("decoding_variants.json"), "w"), indent=1)

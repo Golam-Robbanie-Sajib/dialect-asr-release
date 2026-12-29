@@ -6,6 +6,7 @@
 Needs the environment from setup/training_env.sh. Results go to work/runs/<run>/:
 adapter_<run>_step_<N>.pt (best and last checkpoint), eval_<run>.json, curve.json, train.yaml, train.log
 """
+
 import argparse
 import os
 import shutil
@@ -88,7 +89,9 @@ def original(path):
 
 def replace_once(text, old, new):
     if text.count(old) != 1:
-        raise SystemExit("omnilingual-asr has changed: use the commit pinned in setup/training_env.sh.\nMissing:\n" + old)
+        raise SystemExit(
+            "omnilingual-asr has changed: use the commit pinned in setup/training_env.sh.\nMissing:\n" + old
+        )
     return text.replace(old, new)
 
 
@@ -96,16 +99,20 @@ def patch_recipe(spec, shared, init):
     """Attach the adapters in omnilingual-asr's fine-tuning recipe."""
     text = original(RECIPE) + (HERE / "recipe_extension.py").read_text()
     anchor = "        freeze_parameters(asr_module.encoder_frontend.feature_extractor)\n"
-    call = (f"\n        _apply_lora(asr_module, r={spec['rank']}, expect={N_ADAPTED[spec['backbone']]}, "
-            f"shared={str(shared) if shared else None!r}, init={str(init) if init else None!r})\n")
+    call = (
+        f"\n        _apply_lora(asr_module, r={spec['rank']}, expect={N_ADAPTED[spec['backbone']]}, "
+        f"shared={str(shared) if shared else None!r}, init={str(init) if init else None!r})\n"
+    )
     text = replace_once(text, anchor, anchor + call)
-    unit = ("        unit = {}(\n            criterion, config.trainer.freeze_encoder_for_n_steps\n        )")
+    unit = "        unit = {}(\n            criterion, config.trainer.freeze_encoder_for_n_steps\n        )"
     text = replace_once(text, unit.format("Wav2Vec2AsrTrainUnit"), unit.format("LoRATrainUnit"))
     RECIPE.write_text(text)
     # A clip whose greedy output is all blanks gives an empty hypothesis, which fairseq2 rejects during validation.
     add = "            hyp_seqs.append(hyp_seq)\n"
-    guard = ("            if hyp_seq.numel() == 0:\n"
-             "                hyp_seq = logits.new_full((1,), self._pad_idx).long()\n")
+    guard = (
+        "            if hyp_seq.numel() == 0:\n"
+        "                hyp_seq = logits.new_full((1,), self._pad_idx).long()\n"
+    )
     WER.write_text(replace_once(original(WER), add, guard + add))
 
 
@@ -126,7 +133,8 @@ def main():
     CARDS.mkdir(parents=True, exist_ok=True)
     (CARDS / f"{DATASET_CARD}.yaml").write_text(
         f"name: {DATASET_CARD}\ndataset_family: mixture_parquet_asr_dataset\ndataset_config:\n"
-        f"  data: {data}/version=0\ntokenizer_ref: omniASR_tokenizer_written_v2\n")
+        f"  data: {data}/version=0\ntokenizer_ref: omniASR_tokenizer_written_v2\n"
+    )
     (CARDS / "example_dataset.yaml").unlink(missing_ok=True)
     patch_recipe(spec, shared, init)
     config = out / "train.yaml"
@@ -138,8 +146,14 @@ def main():
     ckpt = out / "checkpoints"
     cmd = [sys.executable, "-m", "workflows.recipes.wav2vec2.asr", str(ckpt), "--config-file", str(config)]
     with open(out / "train.log", "w") as log:
-        p = subprocess.Popen(cmd, cwd=OMNI, env=dict(os.environ, OUTPUT_DIR=str(ckpt)), text=True,
-                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        p = subprocess.Popen(
+            cmd,
+            cwd=OMNI,
+            env=dict(os.environ, OUTPUT_DIR=str(ckpt)),
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        )
         for line in p.stdout:
             log.write(line)
             log.flush()
@@ -149,7 +163,7 @@ def main():
         raise SystemExit(f"training failed, see {out / 'train.log'}")
     subprocess.run([sys.executable, str(HERE / "collect_checkpoints.py"), "--run", args.run], check=True)
     subprocess.run([sys.executable, str(HERE / "evaluate.py"), "--run", args.run], check=True)
-    shutil.rmtree(ckpt)     # full checkpoints hold the whole encoder; the adapters are already saved
+    shutil.rmtree(ckpt)  # full checkpoints hold the whole encoder; the adapters are already saved
 
 
 if __name__ == "__main__":

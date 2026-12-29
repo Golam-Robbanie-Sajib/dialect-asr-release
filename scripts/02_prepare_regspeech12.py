@@ -9,6 +9,7 @@ Writes under work/data:
   regspeech12-train5   train clips of the five dialects, minus sentences that occur in a dev or test set
   regspeech12-kgj      the same for Kishoreganj (new-dialect experiment)
 """
+
 import argparse
 import bisect
 import json
@@ -22,16 +23,35 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from dialect_asr.audio import SR, iter_split, load16k, make_row, parquet_files, read_table, write_parquet, write_summary
+from dialect_asr.audio import (
+    SR,
+    envelope,
+    iter_split,
+    load16k,
+    make_row,
+    parquet_files,
+    read_table,
+    write_parquet,
+    write_summary,
+)
 from dialect_asr.config import DIALECTS, EXPECTED, UNSEEN, data_dir
 from dialect_asr.text import norm_bn
 
 # The region is read from the file name. Sandwip comes first because it lies in Chittagong district.
 REGION = {
-    "sdp": ["sandwip", "sondwip", "sandip"], "ctg": ["chittagong", "chattogram"], "syl": ["sylhet"],
-    "hbj": ["habiganj", "hobiganj"], "bsl": ["barishal", "barisal"], "rgp": ["rangpur"], "nkl": ["noakhali"],
-    "nrl": ["narail"], "kgj": ["kishoreganj", "kishorganj"], "cml": ["comilla", "cumilla"], "tgl": ["tangail"],
-    "nsd": ["narsingdi", "narshingdi", "narsindi"]}
+    "sdp": ["sandwip", "sondwip", "sandip"],
+    "ctg": ["chittagong", "chattogram"],
+    "syl": ["sylhet"],
+    "hbj": ["habiganj", "hobiganj"],
+    "bsl": ["barishal", "barisal"],
+    "rgp": ["rangpur"],
+    "nkl": ["noakhali"],
+    "nrl": ["narail"],
+    "kgj": ["kishoreganj", "kishorganj"],
+    "cml": ["comilla", "cumilla"],
+    "tgl": ["tangail"],
+    "nsd": ["narsingdi", "narshingdi", "narsindi"],
+}
 
 
 def region_of(*fields):
@@ -51,12 +71,15 @@ def read_metadata(root):
 
     def column(*keys):
         return next((c for c in table.columns for k in keys if k in c.lower() and c != "split_"), None)
+
     c_file, c_text = column("file", "path", "audio", "name"), column("transcri", "text", "sentence")
     c_region = column("region", "district", "dialect")
     assert c_file and c_text, f"no file or transcript column in {list(table.columns)}"
     audio = {p.name: p for p in root.glob("**/*") if p.suffix.lower() in (".wav", ".flac", ".mp3")}
     table["path_"] = [str(audio.get(Path(str(x)).name, "")) for x in table[c_file]]
-    table["region_"] = [region_of(r[c_region] if c_region else None, r[c_file], r["path_"]) for _, r in table.iterrows()]
+    table["region_"] = [
+        region_of(r[c_region] if c_region else None, r[c_file], r["path_"]) for _, r in table.iterrows()
+    ]
     table["text_"] = [norm_bn(t) for t in table[c_text]]
     return table[["split_", "region_", "text_", "path_"]]
 
@@ -67,7 +90,8 @@ def read_clip(row, count):
         return None
     try:
         w = load16k(row["path_"])
-    except Exception:
+    except Exception as error:  # one broken file must not stop the export
+        print(f"cannot read {row['path_']}: {error}", flush=True)
         count["unreadable"] += 1
         return None
     if len(w) < SR:
@@ -77,16 +101,9 @@ def read_clip(row, count):
 
 
 # ---------------------------------------------------------------- overlap with our Ben-10 train and dev clips
-def envelope(w, hop=320):
-    n = len(w) // hop
-    if n == 0:
-        return np.zeros(1, np.float32)
-    return np.log(np.sqrt((w[:n * hop].reshape(n, hop) ** 2).mean(1) + 1e-10)).astype(np.float32)
-
-
 def shingles(text, n=4):
     w = text.split()
-    return {" ".join(w[i:i + n]) for i in range(max(0, len(w) - n + 1))}
+    return {" ".join(w[i : i + n]) for i in range(max(0, len(w) - n + 1))}
 
 
 class Ben10Index:
@@ -136,8 +153,11 @@ def main():
     report = {}
 
     def export(name, split_name, rows, summary):
-        write_parquet(rows, data_dir(name) / f"version=0/corpus=regspeech12/split={split_name}/language=ben_Beng",
-                      per_file=100_000)
+        write_parquet(
+            rows,
+            data_dir(name) / f"version=0/corpus=regspeech12/split={split_name}/language=ben_Beng",
+            per_file=100_000,
+        )
         summary.append(("regspeech12", split_name, len(rows), sum(x["audio_size"] for x in rows) / SR))
 
     # --- test sets
@@ -161,14 +181,19 @@ def main():
             export(name, f"test_{d}", rows, summary)
             report[f"{name}/{d}"] = {"kept": len(rows), "dropped": dict(count)}
             want = EXPECTED["test"].get(d, len(rows))
-            print(f"{name} {d}: {len(rows)} clips, dropped {dict(count)}"
-                  + ("" if len(rows) == want else f"  WARNING: the paper has {want}"), flush=True)
+            print(
+                f"{name} {d}: {len(rows)} clips, dropped {dict(count)}"
+                + ("" if len(rows) == want else f"  WARNING: the paper has {want}"),
+                flush=True,
+            )
         write_summary(data_dir(name), summary)
 
     # --- training clips: no sentence of a Ben-10 dev set or of any RegSpeech12 test region
     held = set(table[table["split_"] == "test"]["text_"])
     for d in DIALECTS:
-        for f in parquet_files(data_dir(f"ben10-{d}"), "dev") + parquet_files(data_dir("regspeech12-test5"), f"test_{d}"):
+        for f in parquet_files(data_dir(f"ben10-{d}"), "dev") + parquet_files(
+            data_dir("regspeech12-test5"), f"test_{d}"
+        ):
             held.update(norm_bn(t) for t in read_table(f, columns=["text"]).column("text").to_pylist())
     for name, regions in (("regspeech12-train5", DIALECTS), ("regspeech12-kgj", ["kgj"])):
         rng, summary = random.Random(42), []

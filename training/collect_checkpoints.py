@@ -1,4 +1,5 @@
 """Take the adapter tensors out of fairseq2's checkpoints and write the training curve (called by train.py)."""
+
 import argparse
 import glob
 import json
@@ -21,7 +22,7 @@ def main():
     for ck in sorted(glob.glob(f"{out}/checkpoints/ws_*/checkpoints/step_*/")):
         state = {}
         for f in sorted(glob.glob(f"{ck}/model/**/*.pt", recursive=True)):
-            obj = torch.load(f, map_location="cpu", weights_only=False)   # files this machine has just written
+            obj = torch.load(f, map_location="cpu", weights_only=False)  # files this machine has just written
             if isinstance(obj, dict):
                 state.update(obj.get("model", obj))
         # shared_A / shared_B are the frozen adapter of another run and are not saved again
@@ -35,6 +36,7 @@ def main():
         raise SystemExit("no adapter tensors found in the checkpoints")
 
     from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
+
     curve = {}
     for d in sorted(glob.glob(f"{out}/checkpoints/ws_*/tb/*")):
         ea = EventAccumulator(d, size_guidance={"scalars": 0})

@@ -1,16 +1,19 @@
+# Versions the original runs recorded.
 torch==2.8.0
 torchaudio==2.8.0
 numpy==1.26.4
 huggingface_hub==0.32.4
 pyarrow==17.0.0
 pandas==2.2.3
-lxml<6.2.1
-soundfile
-sentencepiece
-jiwer
-rapidfuzz
 pyctcdecode==0.5.0
-pyyaml
-openpyxl
-tensorboard
-matplotlib
+lxml<6.2.1
+
+# Not recorded in the original runs: releases that fit Python 3.12 and the versions above.
+soundfile==0.14.0
+sentencepiece==0.2.3
+jiwer==4.0.0
+rapidfuzz==4.0.1
+pyyaml==6.0.5
+openpyxl==3.1.5
+tensorboard==2.22.0
+matplotlib==3.11.2

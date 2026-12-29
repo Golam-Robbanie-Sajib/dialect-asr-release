@@ -1,4 +1,5 @@
 """Character KenLM models."""
+
 import os
 import subprocess
 
@@ -19,8 +20,12 @@ def train_kenlm(text_file, order, stem):
     lmplz, build_binary = lm_tools()
     arpa, binary = f"{stem}.arpa", f"{stem}.bin"
     with open(text_file, "rb") as src, open(arpa, "wb") as dst:
-        r = subprocess.run([str(lmplz), "-o", str(order), "--discount_fallback", "--skip_symbols"],
-                           stdin=src, stdout=dst, stderr=subprocess.PIPE)
+        r = subprocess.run(
+            [str(lmplz), "-o", str(order), "--discount_fallback", "--skip_symbols"],
+            stdin=src,
+            stdout=dst,
+            stderr=subprocess.PIPE,
+        )
     if os.path.getsize(arpa) < 200:
         raise RuntimeError(r.stderr.decode(errors="replace")[-800:])
     subprocess.run([str(build_binary), arpa, binary], check=True, capture_output=True)

@@ -2,7 +2,7 @@
 
 Code and result files of the paper. The system keeps Omnilingual ASR CTC (300M or 1B) frozen and adds one shared LoRA adapter, a small residual adapter per dialect, a linear gate that recognises the variety, and a character language model per dialect.
 
-`results/` holds the output of the original runs. This prints every result table of the paper from it, with no GPU and no data:
+`results/` holds the output of the original runs. This prints every result table of the paper from it, and one extra table with all systems per region, with no GPU and no data:
 
     pip install numpy matplotlib
     python paper/make_tables.py
@@ -19,6 +19,7 @@ Code and result files of the paper. The system keeps Omnilingual ASR CTC (300M o
 | `dialect_asr/` | the functions these scripts share |
 | `paper/` | tables and figures from the result files |
 | `results/` | numbers of the original runs |
+| `tests/` | quick checks without a GPU or data: `python -m pytest tests` |
 | `MODELS.md` | which adapters, gates and language models the paper uses (not included here) |
 
 Everything a script writes goes to `work/`, or to the folder in `DIALECT_ASR_WORK`.
@@ -77,7 +78,7 @@ The rows "public reference model" need the checkpoint of [cykyy/bn-regional-asr-
 | Table 8 | 24 | `speaker_overlap/results.json` |
 | Table 9 | 20 | `error_analysis.json` |
 | Table 10 | 11, 14, 15 | `systems.json`, `all12_results.json`, `unseen_results.json`, `mixed_traffic.json` |
-| Table A1 | 11 | `systems.json` of the four families |
+| Extra table, all systems per region (not in the paper) | 11 | `systems.json` of the four families |
 | Figure 3 | `training/` | `training_runs/curve_*.json` |
 | Figure 4 | 11 | `matched_1b_cer/cross_dialect.json` |
 | Figures 5 and 6 | 15 | `mixed_traffic/mixed_traffic.json` |
@@ -103,10 +104,19 @@ The original scripts used short names, and the result files keep them.
 | `rs12full` | the public reference model |
 | `dCER_lo`, `dCER_hi` | 95 % interval of the CER difference between systems A and B |
 
+## How the numbers are computed
+
+- References are normalised when the data is prepared (`dialect_asr/text.py`). The systems' outputs are scored as they come out, without that step. Script 24 is the exception: it normalises both, so its overall scores differ slightly from the other tables.
+- Language models are trained on Ben-10 training transcripts only, for every family. Sentences that occur in a dev or test set are left out.
+- The language-model weights of `ben10_experts` and of the 1B systems were tuned on their own dev outputs. `ben10_soft`, `ben10_residual` and `matched_300m` reuse the weights tuned for `ben10_experts` (`frozen` in `configs/eval_families.yaml`).
+- `LEARNED` rows use the gate's decision for every clip. Only the `CONFIDENCE-GATED` rows apply the confidence threshold.
+- Six test clips with the same text as a Ben-10 clip were removed before scoring, which leaves 1,281 (`results/data/ben10_and_test_counts.json`).
+
 ## What was checked, and what to know before comparing numbers
 
 - The original experiments ran as Colab and Kaggle notebooks. This repository is a rewrite of that code. On a small artificial dataset with a stand-in model, the original and the rewritten code gave the same data files, training settings, gate decisions, transcripts, scores and confidence intervals.
 - On the real data, scripts 11, 14, 20 and 21 were run again on CPU from the saved outputs of the speech models, for `ben10_experts`, `ben10_residual` and `matched_1b_cer` (script 14 for the last two). All 2,585 numbers compared in `systems.json`, `bootstrap_test.json`, `cross_dialect.json`, `unseen_results.json` and the twelve-region table of `matched_1b_cer` are identical to the original ones. The twelve-region table of `ben10_residual` differs, as explained below. In this check the language-model weights of the two Ben-10 families were taken from the original run, not searched again.
+- After these checks the code was reformatted and a few helpers were merged. On the artificial dataset, the scripts for data preparation, scoring and analysis (01 to 03, 10 to 17, 20, 21 and 23 to 25) gave identical files before and after, apart from the measured times.
 - Not run again on the real data: data preparation, training, scoring on the GPU, and the families `ben10_soft`, `matched_300m` and `matched_1b_wer`.
 - The numbers in `results/` come from the original code.
 - Known problem in one original file: in `ben10_residual/all12_results.json`, the rows with `"run": "ss"` combine the shared + residual system on the five training regions with a different system on the seven unseen regions (the independent experts, or a gate whose threshold was tuned again and always falls back to the shared adapter). Script 14 uses the same system and threshold on all twelve regions. With dialect language models, the gated system then gets 36.85 CER / 70.51 WER instead of 36.92 / 70.43. The five-region and unseen-region results are not affected.

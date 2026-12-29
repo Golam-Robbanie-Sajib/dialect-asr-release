@@ -1,4 +1,5 @@
 """Audio reading and the parquet layout that omnilingual-asr expects."""
+
 import glob
 import io
 
@@ -14,11 +15,20 @@ def load16k(path):
     """Any audio file as mono 16 kHz float32."""
     import torch
     import torchaudio
+
     w, sr = sf.read(str(path), dtype="float32", always_2d=True)
     w = torch.from_numpy(w.T.copy()).mean(0, keepdim=True)
     if sr != SR:
         w = torchaudio.functional.resample(w, sr, SR)
     return w.squeeze(0).numpy()
+
+
+def envelope(w, hop=320):
+    """Log loudness of 20 ms steps (50 Hz), used to recognise two copies of one recording."""
+    n = len(w) // hop
+    if n == 0:
+        return np.zeros(1, np.float32)
+    return np.log(np.sqrt((w[: n * hop].reshape(n, hop) ** 2).mean(1) + 1e-10)).astype(np.float32)
 
 
 def flac_bytes(w):
@@ -36,12 +46,18 @@ def make_row(text, w):
 def write_parquet(rows, folder, prefix="part", per_file=500):
     folder.mkdir(parents=True, exist_ok=True)
     for i in range(0, len(rows), per_file):
-        c = rows[i:i + per_file]
-        pq.write_table(pa.table({
-            "text": pa.array([x["text"] for x in c], pa.string()),
-            "audio_bytes": pa.array([x["audio_bytes"] for x in c], pa.list_(pa.int8())),
-            "audio_size": pa.array([x["audio_size"] for x in c], pa.int64()),
-        }), folder / f"{prefix}-{i // per_file:05d}.parquet", row_group_size=100)
+        c = rows[i : i + per_file]
+        pq.write_table(
+            pa.table(
+                {
+                    "text": pa.array([x["text"] for x in c], pa.string()),
+                    "audio_bytes": pa.array([x["audio_bytes"] for x in c], pa.list_(pa.int8())),
+                    "audio_size": pa.array([x["audio_size"] for x in c], pa.int64()),
+                }
+            ),
+            folder / f"{prefix}-{i // per_file:05d}.parquet",
+            row_group_size=100,
+        )
 
 
 def write_summary(root, entries):
@@ -88,6 +104,7 @@ def load_fleurs(folder, split, norm):
     """FLEURS bn_in (standard Bangla), clips of 1 to 40 seconds, sorted by length."""
     import os
     import tarfile
+
     text = {}
     for line in open(f"{folder}/{split}.tsv", encoding="utf-8"):
         r = line.rstrip("\n").split("\t")

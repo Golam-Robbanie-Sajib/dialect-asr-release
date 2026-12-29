@@ -1,4 +1,5 @@
 """Frozen Omnilingual ASR encoder with low-rank adapters, for scoring (training is in training/)."""
+
 import numpy as np
 import torch
 import torch.nn as nn
@@ -10,9 +11,9 @@ from fairseq2.nn.projection import Linear as F2Linear
 from .config import BACKBONE_300M, N_ADAPTED
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-GATE_LAYERS = [3, 7, 11, 15, 19, 23]     # encoder layers examined for the gate, counted from 0
-FLOOR = -10.0                            # log-probs below this in every frame of a clip are not cached
-SCALING = 2.0                            # alpha / r in every run
+GATE_LAYERS = [3, 7, 11, 15, 19, 23]  # encoder layers examined for the gate, counted from 0
+FLOOR = -10.0  # log-probs below this in every frame of a clip are not cached
+SCALING = 2.0  # alpha / r in every run
 PROJECTIONS = ("q_proj", "k_proj", "v_proj", "output_proj")
 
 
@@ -96,7 +97,7 @@ def forward(model, waves):
     x = torch.zeros(len(waves), max(len(w) for w in waves))
     for j, w in enumerate(waves):
         a = torch.from_numpy(w.copy())
-        x[j, :len(a)] = (a - a.mean()) / (a.std() + 1e-7)
+        x[j, : len(a)] = (a - a.mean()) / (a.std() + 1e-7)
     layout = BatchLayout(x.shape, seq_lens=[len(w) for w in waves], device=torch.device(DEVICE))
     logits, out = model(x.to(DEVICE), layout, return_logits=True)
     return logits, list(out.seq_lens)
@@ -112,7 +113,7 @@ def sparse_log_probs(logits, length):
 def score_clips(model, items, batch=2):
     out = []
     for s in range(0, len(items), batch):
-        chunk = items[s:s + batch]
+        chunk = items[s : s + batch]
         logits, lens = forward(model, [w for _, w in chunk])
         out += [sparse_log_probs(logits[j], lens[j]) for j in range(len(chunk))]
     return out
@@ -129,6 +130,7 @@ class LayerPooler:
     def _keep(self, i):
         def hook(module, inputs, output):
             self.state[i] = output[0] if isinstance(output, (tuple, list)) else output
+
         return hook
 
     def collect(self, lens):
@@ -150,7 +152,7 @@ def gate_features(model, items, layers=GATE_LAYERS, batch=2):
     pooler = LayerPooler(model, layers)
     try:
         for s in range(0, len(items), batch):
-            _, lens = forward(model, [w for _, w in items[s:s + batch]])
+            _, lens = forward(model, [w for _, w in items[s : s + batch]])
             pooler.collect(lens)
     finally:
         feats = pooler.close()

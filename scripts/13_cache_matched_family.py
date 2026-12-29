@@ -8,6 +8,7 @@ the models keep the names of the Ben-10 system: pool5_15k = the data-matched sha
 adapters, routed_ss = residual adapters picked by the gate. NAME_MAP.json lists the adapter file behind each name.
 The 1B system uses the same gate, fitted on the 300M encoder.
 """
+
 import argparse
 import json
 import pickle
@@ -19,9 +20,9 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from dialect_asr import acoustic
 from dialect_asr.audio import load_split
-from dialect_asr.config import (BACKBONE_1B, BACKBONE_300M, DIALECTS as D, UNSEEN, best_checkpoint, data_dir, eval_dir)
+from dialect_asr.cache import store
+from dialect_asr.config import BACKBONE_1B, BACKBONE_300M, DIALECTS as D, UNSEEN, best_checkpoint, data_dir, eval_dir
 from dialect_asr.labels import Labels, read_pieces
-from dialect_asr.metrics import score
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--size", required=True, choices=["300m", "1b"])
@@ -32,7 +33,7 @@ out.mkdir(parents=True, exist_ok=True)
 C = pickle.load(open(eval_dir("ben10_residual") / "final_cache.pkl", "rb"))
 REFS = C["REFS"]
 # keep only the base model and the public model; everything trained on Ben-10 alone is replaced
-SPARSE = C["SPARSE"] = {k: v for k, v in C["SPARSE"].items() if k[0] in ("base", "rs12full")}
+C["SPARSE"] = {k: v for k, v in C["SPARSE"].items() if k[0] in ("base", "rs12full")}
 GREEDY = C["GREEDY"] = {k: v for k, v in C["GREEDY"].items() if k.split("|")[0] in ("base", "rs12full")}
 labels = Labels(read_pieces())
 audio = {}
@@ -46,9 +47,7 @@ for k, items in audio.items():
 
 
 def put(name, key, clips):
-    SPARSE[(name,) + key] = clips
-    GREEDY["|".join((name,) + key)] = c, w = score(REFS[key], [labels.greedy(*x) for x in clips])
-    print(f"{name:>10} {key[0]}/{key[1]} greedy CER {c:.2f} WER {w:.2f}", flush=True)
+    store(C, labels, name, key, clips)
 
 
 shared = best_checkpoint(f"matched_pool{suffix}")
@@ -74,8 +73,13 @@ for u in UNSEEN:
                 clips[i] = x
     put("routed_ss", key, clips)
 
-C["NAME_MAP"] = {"base": "base model (300M)", "rs12full": "cykyy/bn-regional-asr-300m", "pool5_15k": str(shared),
-                 **{f"ss_{d}": str(p) for d, p in adapters.items()}, "routed_ss": "ss_<dialect> picked by the gate"}
+C["NAME_MAP"] = {
+    "base": "base model (300M)",
+    "rs12full": "cykyy/bn-regional-asr-300m",
+    "pool5_15k": str(shared),
+    **{f"ss_{d}": str(p) for d, p in adapters.items()},
+    "routed_ss": "ss_<dialect> picked by the gate",
+}
 json.dump(C["NAME_MAP"], open(out / "NAME_MAP.json", "w"), indent=1)
 json.dump({k: list(v) for k, v in GREEDY.items()}, open(out / "greedy.json", "w"), indent=0)
 with open(out / "final_cache.pkl", "wb") as fh:

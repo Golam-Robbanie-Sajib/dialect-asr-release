@@ -1,5 +1,3 @@
-
-
 # ===================== low-rank adapters (appended by training/train.py) =====================
 import math as _math
 import torch as _torch
@@ -13,8 +11,8 @@ class _LoRALinear(_nn.Module):
         self.base = base
         for p in self.base.parameters():
             p.requires_grad = False
-        self.scaling = 2.0          # alpha / r
-        w = base.weight             # same device and dtype as the base layer; DDP needs one device
+        self.scaling = 2.0  # alpha / r
+        w = base.weight  # same device and dtype as the base layer; DDP needs one device
         self.lora_A = _nn.Parameter(_torch.zeros(r, base.input_dim, device=w.device, dtype=w.dtype))
         self.lora_B = _nn.Parameter(_torch.zeros(base.output_dim, r, device=w.device, dtype=w.dtype))
         _nn.init.kaiming_uniform_(self.lora_A, a=_math.sqrt(5))
@@ -38,7 +36,7 @@ def _apply_lora(asr_module, r, expect, shared=None, init=None):
             continue
         for proj in ("q_proj", "k_proj", "v_proj", "output_proj"):
             child = getattr(module, proj, None)
-            if not isinstance(child, _F2Linear):    # fairseq2's own Linear, not torch.nn.Linear
+            if not isinstance(child, _F2Linear):  # fairseq2's own Linear, not torch.nn.Linear
                 continue
             lora, w, key = _LoRALinear(child, r), child.weight, f"{name}.{proj}"
             if shared_sd is not None:
@@ -52,7 +50,7 @@ def _apply_lora(asr_module, r, expect, shared=None, init=None):
     log.info(f"[LoRA] {n} adapters attached (rank {r}, shared: {shared}, init: {init})")
     if n != expect:
         raise RuntimeError(f"[LoRA] {n} adapters attached, expected {expect}")
-    for pn, p in asr_module.named_parameters():     # before DDP builds its reducer, only the adapters may need gradients
+    for pn, p in asr_module.named_parameters():  # before DDP builds its reducer, only the adapters may need gradients
         p.requires_grad = ("lora_A" in pn) or ("lora_B" in pn)
     return n
 

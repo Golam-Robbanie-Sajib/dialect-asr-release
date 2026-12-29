@@ -4,6 +4,7 @@
 
 Output: work/eval/retention/retain_fleurs.json (retention figures in the text)
 """
+
 import argparse
 import json
 import sys
@@ -28,7 +29,9 @@ labels, results = Labels(read_pieces()), {}
 
 
 def record(name, model):
-    c, w = score([t for t, _ in items], [" ".join(labels.greedy(*x).split()) for x in acoustic.score_clips(model, items)])
+    c, w = score(
+        [t for t, _ in items], [" ".join(labels.greedy(*x).split()) for x in acoustic.score_clips(model, items)]
+    )
     results[name] = {"cer": round(c, 2), "wer": round(w, 2)}
     print(f"{name:<24} CER {c:.2f} WER {w:.2f}", flush=True)
 

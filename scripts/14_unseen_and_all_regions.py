@@ -5,6 +5,7 @@
 Unseen clips are decoded with the pooled Ben-10 LM and the weights that script 11 chose on dev.
 Outputs in work/eval/<family>: unseen_results.json, all12_results.json, unseen_hyps.jsonl (transcripts, do not publish)
 """
+
 import argparse
 import json
 import multiprocessing as mp
@@ -30,27 +31,47 @@ C = pickle.load(open(eval_dir(FAM["cache"]) / "final_cache.pkl", "rb"))
 D, U, REFS, SPARSE = C["D"], C["UNSEEN"], C["REFS"], C["SPARSE"]
 FROZEN = json.load(open(OUT / "frozen_configs.json"))
 POOL_LM = str(OUT / "lm" / "pool_char_o6.bin")
-MODELS = [m for m in ("base", "pool5", "pool5_15k", "routed", "routed_ss", "soft", "rs12full") if (m, U[0], "test") in SPARSE]
+MODELS = [
+    m for m in ("base", "pool5", "pool5_15k", "routed", "routed_ss", "soft", "rs12full") if (m, U[0], "test") in SPARSE
+]
 labels = Labels(read_pieces())
 vocab = ReducedVocab(labels, [SPARSE[(m, u, "test")] for m in MODELS for u in U])
 L1 = FROZEN["L1"]
-WEIGHTS = {"routed": L1["experts"], "routed_ss": L1["experts"], "soft": L1.get("soft", L1["experts"]),
-           "rs12full": L1.get("rs12full", L1.get("pool5_15k")), **{m: L1.get(m) for m in ("base", "pool5", "pool5_15k")}}
+WEIGHTS = {
+    "routed": L1["experts"],
+    "routed_ss": L1["experts"],
+    "soft": L1.get("soft", L1["experts"]),
+    "rs12full": L1.get("rs12full", L1.get("pool5_15k")),
+    **{m: L1.get(m) for m in ("base", "pool5", "pool5_15k")},
+}
 _decoder = {}
 
 
 def _decode(task):
     from pyctcdecode import build_ctcdecoder
+
     m, u, clips, a, b = task
     if (a, b) not in _decoder:
         _decoder.clear()
         _decoder[(a, b)] = build_ctcdecoder(vocab.decoder_labels, kenlm_model_path=POOL_LM, alpha=a, beta=b)
-    return m, u, clips, [labels.from_decoder(_decoder[(a, b)].decode(vocab.dense(*SPARSE[(m, u, "test")][i]), beam_width=64))
-                         for i in clips]
+    return (
+        m,
+        u,
+        clips,
+        [
+            labels.from_decoder(_decoder[(a, b)].decode(vocab.dense(*SPARSE[(m, u, "test")][i]), beam_width=64))
+            for i in clips
+        ],
+    )
 
 
-tasks = [(m, u, list(range(s, min(s + 8, len(REFS[(u, "test")])))), *WEIGHTS[m])
-         for m in MODELS if WEIGHTS[m] for u in U for s in range(0, len(REFS[(u, "test")]), 8)]
+tasks = [
+    (m, u, list(range(s, min(s + 8, len(REFS[(u, "test")])))), *WEIGHTS[m])
+    for m in MODELS
+    if WEIGHTS[m]
+    for u in U
+    for s in range(0, len(REFS[(u, "test")]), 8)
+]
 tasks.sort(key=lambda t: t[3:])
 decoded = defaultdict(dict)
 with mp.get_context("fork").Pool(args.workers) as pool:
@@ -67,8 +88,10 @@ routed, gate = "routed" if FAM["experts"] == "" else "routed_ss", FROZEN["gate"]
 for lm in ("greedy", "pooledLM"):
     a, b = texts.get(f"{routed} {lm}"), texts.get(f"{gate['fallback']} {lm}")
     if a and b:
-        texts[f"gated {lm}"] = {u: [x if p >= gate["tau"] else y for x, y, p in zip(a[u], b[u], C["ROUTE_P"][f"{u}|test"].max(1))]
-                                for u in U}
+        texts[f"gated {lm}"] = {
+            u: [x if p >= gate["tau"] else y for x, y, p in zip(a[u], b[u], C["ROUTE_P"][f"{u}|test"].max(1))]
+            for u in U
+        }
 rows, stats = [], {}
 with open(OUT / "unseen_hyps.jsonl", "w", encoding="utf-8") as fh:
     for name, H in texts.items():
@@ -83,20 +106,37 @@ with open(OUT / "unseen_hyps.jsonl", "w", encoding="utf-8") as fh:
         row["all_cer"], row["all_wer"] = round(c, 2), round(w, 2)
         row["macro_cer"] = round(float(np.mean([row[f"{u}_cer"] for u in U])), 2)
         rows.append(row)
-        print(f"{name:<20} " + " ".join(f"{u} {row[f'{u}_cer']:6.2f}" for u in U) + f" | {row['all_cer']:6.2f} / {row['all_wer']:6.2f}", flush=True)
+        print(
+            f"{name:<20} "
+            + " ".join(f"{u} {row[f'{u}_cer']:6.2f}" for u in U)
+            + f" | {row['all_cer']:6.2f} / {row['all_wer']:6.2f}",
+            flush=True,
+        )
 boot = []
-for a, b in [("routed_ss pooledLM", "pool5_15k pooledLM"), ("routed_ss greedy", "pool5_15k greedy"),
-             ("routed_ss pooledLM", "rs12full pooledLM"), ("pool5_15k pooledLM", "rs12full pooledLM"),
-             ("pool5_15k greedy", "rs12full greedy"), ("routed greedy", "pool5_15k greedy"),
-             ("routed pooledLM", "pool5_15k pooledLM"), ("soft greedy", "pool5_15k greedy"), ("soft greedy", "routed greedy"),
-             ("soft pooledLM", "pool5_15k pooledLM")]:
+for a, b in [
+    ("routed_ss pooledLM", "pool5_15k pooledLM"),
+    ("routed_ss greedy", "pool5_15k greedy"),
+    ("routed_ss pooledLM", "rs12full pooledLM"),
+    ("pool5_15k pooledLM", "rs12full pooledLM"),
+    ("pool5_15k greedy", "rs12full greedy"),
+    ("routed greedy", "pool5_15k greedy"),
+    ("routed pooledLM", "pool5_15k pooledLM"),
+    ("soft greedy", "pool5_15k greedy"),
+    ("soft greedy", "routed greedy"),
+    ("soft pooledLM", "pool5_15k pooledLM"),
+]:
     if a in stats and b in stats:
         lo, hi, p = paired_bootstrap([(stats[a][u], stats[b][u]) for u in U])
         boot.append({"A": a, "B": b, "dCER_lo": round(lo, 2), "dCER_hi": round(hi, 2), "p_A_not_better": round(p, 4)})
         print(f"{a} minus {b}: [{lo:+.2f}, {hi:+.2f}]")
-assigned = {u: {d: round(float((C["ROUTE_P"][f"{u}|test"].argmax(1) == c).mean()), 3) for c, d in enumerate(D)} for u in U}
-json.dump({"systems": rows, "bootstrap": boot, "router_assignment": assigned, "n": {u: len(REFS[(u, "test")]) for u in U}},
-          open(OUT / "unseen_results.json", "w"), indent=1)
+assigned = {
+    u: {d: round(float((C["ROUTE_P"][f"{u}|test"].argmax(1) == c).mean()), 3) for c, d in enumerate(D)} for u in U
+}
+json.dump(
+    {"systems": rows, "bootstrap": boot, "router_assignment": assigned, "n": {u: len(REFS[(u, "test")]) for u in U}},
+    open(OUT / "unseen_results.json", "w"),
+    indent=1,
+)
 
 # ---------------------------------------------------------------- all twelve regions
 # On the unseen regions a routed system has no dialect LM of its own, so it is paired with "routed ... pooledLM".
@@ -105,8 +145,13 @@ for line in open(OUT / "test_hyps.jsonl", encoding="utf-8"):
     r = json.loads(line)
     seen[r["system"]].append((r["ref"], r["hyp"]))
 
+
 def counterpart(system):
-    model = "gated" if system.startswith("experts CONFIDENCE") else routed if system.startswith("experts") else system.split(" ")[0]
+    model = (
+        "gated"
+        if system.startswith("experts CONFIDENCE")
+        else routed if system.startswith("experts") else system.split(" ")[0]
+    )
     name = f"{model} {'pooledLM' if 'LM' in system else 'greedy'}"
     return name if name in texts else None
 
@@ -117,8 +162,15 @@ for system, pairs in seen.items():
     other = counterpart(system)
     if other:
         extra = [(r, h) for u in U for r, h in zip(REFS[(u, "test")], texts[other][u])]
-        row.update({"unseen_system": other, "unseen7_n": len(extra), "unseen7_cer_wer": [round(x, 2) for x in score(*zip(*extra))],
-                    "all12_n": len(pairs) + len(extra), "all12_cer_wer": [round(x, 2) for x in score(*zip(*(pairs + extra)))]})
+        row.update(
+            {
+                "unseen_system": other,
+                "unseen7_n": len(extra),
+                "unseen7_cer_wer": [round(x, 2) for x in score(*zip(*extra))],
+                "all12_n": len(pairs) + len(extra),
+                "all12_cer_wer": [round(x, 2) for x in score(*zip(*(pairs + extra)))],
+            }
+        )
         print(f"{system[:64]:<64} twelve regions CER {row['all12_cer_wer'][0]:.2f} WER {row['all12_cer_wer'][1]:.2f}")
     rows.append(row)
 json.dump({"rows": rows}, open(OUT / "all12_results.json", "w"), indent=1)

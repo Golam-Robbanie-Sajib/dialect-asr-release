@@ -1,4 +1,8 @@
-"""Transcript normalisation used for training text, references, hypotheses and language models."""
+"""Transcript normalisation for training text, references and language models.
+
+System outputs are scored without it, except in scripts/24_speaker_overlap.py, which normalises both sides.
+"""
+
 import re
 import unicodedata
 

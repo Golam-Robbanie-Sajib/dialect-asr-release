@@ -15,19 +15,19 @@ ben10_soft:          # Table 3: soft routing and the pooled adapter with routed 
   pooled: [pool5_15k, soft, rs12full]
   gate: cache
   frozen: {from: ben10_experts, rename: {soft: pool5_15k, rs12full: pool5_15k}}
-ben10_residual:      # Table 3 and Table A1: shared + residual adapters trained on Ben-10
+ben10_residual:      # Table 3: shared + residual adapters trained on Ben-10
   cache: ben10_residual
   experts: "ss_"
   pooled: [pool5_15k]
   gate: cache
   frozen: {from: ben10_experts, expert_settings: true}
-matched_300m:        # Tables 4, 9, 10, A1: data-matched 300M system
+matched_300m:        # Tables 4, 9, 10: data-matched 300M system
   cache: matched_300m
   experts: "ss_"
   pooled: [rs12full, pool5_15k]
   gate: cache
   frozen: {from: ben10_experts, expert_settings: true, rename: {rs12full: pool5_15k}}
-matched_1b_cer:      # Tables 4, 9, 10, A1 and Figure 4: 1B system, LM weights tuned for CER
+matched_1b_cer:      # Tables 4, 9, 10 and Figure 4: 1B system, LM weights tuned for CER
   cache: matched_1b
   experts: "ss_"
   pooled: [rs12full, pool5_15k]

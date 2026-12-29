@@ -2,6 +2,7 @@
 
     python scripts/17_real_time_factor.py          # output: work/eval/rtf.json
 """
+
 import json
 import random
 import sys
@@ -25,8 +26,13 @@ clips = [w for _, w in load_split(data_dir("regspeech12-test5"), "test_syl")]
 random.Random(0).shuffle(clips)
 clips = clips[:200]
 seconds = sum(len(w) for w in clips) / SR
-result = {"clips": len(clips), "audio_seconds": round(seconds, 1), "batch": 1, "dtype": "fp32",
-          "gpu": torch.cuda.get_device_name(0) if acoustic.DEVICE == "cuda" else "none (CPU)"}
+result = {
+    "clips": len(clips),
+    "audio_seconds": round(seconds, 1),
+    "batch": 1,
+    "dtype": "fp32",
+    "gpu": torch.cuda.get_device_name(0) if acoustic.DEVICE == "cuda" else "none (CPU)",
+}
 for name, backbone, run in (("300M", BACKBONE_300M, "matched_pool"), ("1B", BACKBONE_1B, "matched_pool_1b")):
     model = acoustic.load_adapter(acoustic.build(40, backbone=backbone), best_checkpoint(run))
     for w in clips[:5]:
@@ -37,7 +43,9 @@ for name, backbone, run in (("300M", BACKBONE_300M, "matched_pool"), ("1B", BACK
         acoustic.forward(model, [w])
     wait()
     result[f"rtf_{name}_r40"] = (time.time() - start) / seconds
-    result[f"params_{name}_frozen_lora"] = [sum(p.numel() for n, p in model.named_parameters() if ("lora_" in n) == lora) for lora in (False, True)]
+    result[f"params_{name}_frozen_lora"] = [
+        sum(p.numel() for n, p in model.named_parameters() if ("lora_" in n) == lora) for lora in (False, True)
+    ]
     del model
 print(result)
 json.dump(result, open(eval_dir("rtf.json"), "w"), indent=1)

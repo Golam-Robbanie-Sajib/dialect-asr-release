@@ -6,8 +6,9 @@ The gate: features of the base encoder, trained on Ben-10 train + up to 500 RegS
 The layer and pooling are chosen by transfer between the two corpora (train on one, score the other, both ways).
 RegSpeech12 test and all dev sets play no part in that choice.
 Outputs in work/eval/ben10_residual: gate.pt (the weights), gate_comparison.json (Table 6), final_cache.pkl
---public-model: checkpoint of cykyy/bn-regional-asr-300m on Hugging Face, an outside reference in the appendix.
+--public-model: checkpoint of cykyy/bn-regional-asr-300m on Hugging Face, the public reference model.
 """
+
 import argparse
 import json
 import pickle
@@ -21,14 +22,14 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from dialect_asr import acoustic
 from dialect_asr.audio import load_split
+from dialect_asr.cache import store
 from dialect_asr.config import DIALECTS as D, UNSEEN, best_checkpoint, data_dir, eval_dir
 from dialect_asr.gate import balanced_accuracy, fit_linear, load_gate, proba, save_gate, summary
 from dialect_asr.labels import Labels, read_pieces
 from dialect_asr.lm import char_line
-from dialect_asr.metrics import score
 from dialect_asr.text import norm_bn
 
-GATE_CLIPS = 500          # RegSpeech12 train clips per dialect
+GATE_CLIPS = 500  # RegSpeech12 train clips per dialect
 K = len(D)
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -37,7 +38,7 @@ args = ap.parse_args()
 source, out = eval_dir("ben10_experts"), eval_dir("ben10_residual")
 out.mkdir(parents=True, exist_ok=True)
 C = pickle.load(open(source / "final_cache.pkl", "rb"))
-LAYERS, REFS, FEATS, SPARSE, GREEDY = C["LAYERS"], C["REFS"], C["FEATS"], C["SPARSE"], C["GREEDY"]
+LAYERS, REFS, FEATS, SPARSE = C["LAYERS"], C["REFS"], C["FEATS"], C["SPARSE"]
 labels = Labels(read_pieces())
 
 audio = {}
@@ -54,9 +55,7 @@ residual = acoustic.build(8, best_checkpoint("pool_15k"))
 
 
 def put(name, key, clips):
-    SPARSE[(name,) + key] = clips
-    GREEDY["|".join((name,) + key)] = c, w = score(REFS[key], [labels.greedy(*x) for x in clips])
-    print(f"{name:>10} {key[0]}/{key[1]} greedy CER {c:.2f} WER {w:.2f}", flush=True)
+    store(C, labels, name, key, clips)
 
 
 # ---------------------------------------------------------------- gate
@@ -97,8 +96,13 @@ for v in VARIANTS:
 best = max(VARIANTS, key=lambda v: transfer[variant_name(v)]["mean"])
 (xa, ya), (xb, yb) = xy("train", best), xy("train_rs", best)
 gate = fit_linear(np.concatenate([xa, xb]), np.concatenate([ya, yb]), K)
-save_gate(out / "gate.pt", gate, D, layer=None if best[1] is None else best[1] + 1,
-          pooling={"ms": "mean+std", "m": "mean", "cat_m": "means of all six layers"}[best[0]])
+save_gate(
+    out / "gate.pt",
+    gate,
+    D,
+    layer=None if best[1] is None else best[1] + 1,
+    pooling={"ms": "mean+std", "m": "mean", "cat_m": "means of all six layers"}[best[0]],
+)
 PROB = {(d, s): proba(gate, feat((d, s), best)) for d in D for s in ("dev", "test")}
 PROB.update({(u, "test"): proba(gate, feat((u, "test"), best)) for u in UNSEEN})
 
@@ -123,15 +127,21 @@ def text_scores(texts):
 
 
 TEXT = {k: text_scores([labels.greedy(*x) for x in SPARSE[("pool5_15k",) + k]]) for k in PROB}
-report = {"variant": variant_name(best), "transfer": transfer,
-          "train_clips": {d: [len(FEATS[(d, s)][LAYERS[0]]) for s in ("train", "train_rs")] for d in D}}
+report = {
+    "variant": variant_name(best),
+    "transfer": transfer,
+    "train_clips": {d: [len(FEATS[(d, s)][LAYERS[0]]) for s in ("train", "train_rs")] for d in D},
+}
 for name, table in (("ben10_only", PROB_BEN), ("acoustic_multi", PROB), ("text_lm_only", TEXT)):
     for s in ("dev", "test"):
         y = np.concatenate([np.full(len(table[(d, s)]), c) for c, d in enumerate(D)])
         p = np.concatenate([table[(d, s)].argmax(1) for d in D])
         report[f"{name}_{s}"] = summary(y, p, K)
-        print(f"{name:>14} {s}: accuracy {100 * report[f'{name}_{s}']['acc']:.2f} % "
-              f"balanced {100 * report[f'{name}_{s}']['balanced']:.2f} %", flush=True)
+        print(
+            f"{name:>14} {s}: accuracy {100 * report[f'{name}_{s}']['acc']:.2f} % "
+            f"balanced {100 * report[f'{name}_{s}']['balanced']:.2f} %",
+            flush=True,
+        )
 json.dump(report, open(out / "gate_comparison.json", "w"), indent=1)
 
 # ---------------------------------------------------------------- shared + residual adapters on every dialect
@@ -190,8 +200,14 @@ if args.public_model:
     for u in UNSEEN:
         put("rs12full", (u, "test"), acoustic.score_clips(public, audio[(u, "test")]))
 
-C.update({"UNSEEN": UNSEEN, "GATE": report, "ROUTE_P": {"|".join(k): v for k, v in PROB.items()},
-          "ROUTE_P_BEN": {"|".join(k): v for k, v in PROB_BEN.items()}})
+C.update(
+    {
+        "UNSEEN": UNSEEN,
+        "GATE": report,
+        "ROUTE_P": {"|".join(k): v for k, v in PROB.items()},
+        "ROUTE_P_BEN": {"|".join(k): v for k, v in PROB_BEN.items()},
+    }
+)
 C["NAME_MAP"].update({f"ss_{d}": str(best_checkpoint(f"residual_{d}")) for d in D})
 with open(out / "final_cache.pkl", "wb") as fh:
     pickle.dump(C, fh, protocol=4)

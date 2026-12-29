@@ -5,6 +5,7 @@
 Models: base encoder, pooled adapter after 3,000 and 15,000 steps, five independent experts.
 Also stores the gate features of the base encoder. Output: work/eval/ben10_experts/final_cache.pkl
 """
+
 import pickle
 import sys
 from pathlib import Path
@@ -24,7 +25,9 @@ for d in DIALECTS:
     audio[(d, "dev")] = load_split(data_dir(f"ben10-{d}"), "dev")
     audio[(d, "test")] = load_split(data_dir("regspeech12-test5"), f"test_{d}")
     for s in ("dev", "test"):
-        assert len(audio[(d, s)]) == EXPECTED[s][d], f"{d}/{s}: {len(audio[(d, s)])} clips, the paper has {EXPECTED[s][d]}"
+        assert (
+            len(audio[(d, s)]) == EXPECTED[s][d]
+        ), f"{d}/{s}: {len(audio[(d, s)])} clips, the paper has {EXPECTED[s][d]}"
 refs = {k: [t for t, _ in v] for k, v in audio.items()}
 labels = Labels(read_pieces())
 
@@ -45,10 +48,24 @@ for name, (model, path) in models.items():
         for s in ("dev", "test"):
             sparse[(name, d, s)] = acoustic.score_clips(model, audio[(d, s)])
             greedy[f"{name}|{d}|{s}"] = score(refs[(d, s)], [labels.greedy(*x) for x in sparse[(name, d, s)]])
-            print(f"{name:>10} {d}/{s} greedy CER {greedy[f'{name}|{d}|{s}'][0]:.2f} WER {greedy[f'{name}|{d}|{s}'][1]:.2f}", flush=True)
+            print(
+                f"{name:>10} {d}/{s} greedy CER {greedy[f'{name}|{d}|{s}'][0]:.2f} WER {greedy[f'{name}|{d}|{s}'][1]:.2f}",
+                flush=True,
+            )
 
 with open(out / "final_cache.pkl", "wb") as fh:
-    pickle.dump({"D": DIALECTS, "LAYERS": acoustic.GATE_LAYERS, "REFS": refs, "FEATS": feats, "SPARSE": sparse,
-                 "GREEDY": greedy, "TOKENIZER": tokenizer_file(),
-                 "NAME_MAP": {n: str(p) if p else "base model" for n, (_, p) in models.items()}}, fh, protocol=4)
+    pickle.dump(
+        {
+            "D": DIALECTS,
+            "LAYERS": acoustic.GATE_LAYERS,
+            "REFS": refs,
+            "FEATS": feats,
+            "SPARSE": sparse,
+            "GREEDY": greedy,
+            "TOKENIZER": tokenizer_file(),
+            "NAME_MAP": {n: str(p) if p else "base model" for n, (_, p) in models.items()},
+        },
+        fh,
+        protocol=4,
+    )
 print("wrote", out / "final_cache.pkl")

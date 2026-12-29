@@ -1,4 +1,5 @@
 """The variety gate: a linear classifier on pooled hidden states of the frozen encoder."""
+
 import numpy as np
 import torch
 import torch.nn as nn
@@ -36,15 +37,27 @@ def confusion(y, p, n_classes):
 
 
 def summary(y, p, n_classes):
-    return {"acc": float((p == y).mean()), "balanced": balanced_accuracy(y, p, n_classes),
-            "confusion": confusion(y, p, n_classes)}
+    return {
+        "acc": float((p == y).mean()),
+        "balanced": balanced_accuracy(y, p, n_classes),
+        "confusion": confusion(y, p, n_classes),
+    }
 
 
 def save_gate(path, clf, labels, layer, pooling="mean+std"):
     """layer is counted from 1, as in the paper."""
     lin, mu, sd = clf
-    torch.save({"labels": labels, "layer": layer, "pooling": pooling, "state": lin.state_dict(),
-                "mu": torch.as_tensor(mu), "sd": torch.as_tensor(sd)}, path)
+    torch.save(
+        {
+            "labels": labels,
+            "layer": layer,
+            "pooling": pooling,
+            "state": lin.state_dict(),
+            "mu": torch.as_tensor(mu),
+            "sd": torch.as_tensor(sd),
+        },
+        path,
+    )
 
 
 def load_gate(path):

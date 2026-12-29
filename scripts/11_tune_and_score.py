@@ -16,6 +16,7 @@ Outputs in work/eval/<family>:
 
 "L1" is the pooled LM, "L2" the dialect LM; "ORACLE" uses the true dialect, "LEARNED" the gate.
 """
+
 import argparse
 import json
 import multiprocessing as mp
@@ -58,7 +59,7 @@ def log(*a):
 
 labels = Labels(read_pieces())
 vocab = ReducedVocab(labels, SPARSE.values())
-GREEDY = {k: [labels.greedy(*x) for x in clips] for k, clips in SPARSE.items()}     # (model, dialect, split) -> texts
+GREEDY = {k: [labels.greedy(*x) for x in clips] for k, clips in SPARSE.items()}  # (model, dialect, split) -> texts
 log(f"family {args.family} | models {[EXPERT[d] for d in D] + POOLED + BASE} | {len(vocab.keep)} labels in use")
 
 # ---------------------------------------------------------------- every model on every dialect
@@ -70,6 +71,7 @@ for split in ("dev", "test"):
             rows.append({"split": split, "model": name, "eval": d, "cer": round(c, 2), "wer": round(w, 2)})
 json.dump(rows, open(OUT / "cross_dialect.json", "w"), indent=1)
 
+
 # ---------------------------------------------------------------- gate
 def stacked(split, layer):
     return np.concatenate([C["FEATS"][(d, split)][layer] for d in D])
@@ -79,7 +81,7 @@ y = {s: np.concatenate([np.full(len(REFS[(d, s)]), c) for c, d in enumerate(D)])
 if FAM["gate"] == "cache":
     gate_info = {"source": "two-corpus gate of script 12", "variant": C["GATE"]["variant"]}
     gate_prob = {s: np.concatenate([C["ROUTE_P"][f"{d}|{s}"] for d in D]) for s in ("dev", "test")}
-else:       # the gate trained on Ben-10 alone; its layer is chosen by 5-fold cross-validation inside Ben-10 train
+else:  # the gate trained on Ben-10 alone; its layer is chosen by 5-fold cross-validation inside Ben-10 train
     rng, folds = np.random.RandomState(42), np.zeros(len(y["train"]), dtype=int)
     for c in range(K):
         idx = np.where(y["train"] == c)[0]
@@ -89,9 +91,18 @@ else:       # the gate trained on Ben-10 alone; its layer is chosen by 5-fold cr
     cv = {}
     for i in C["LAYERS"]:
         X = stacked("train", i)
-        cv[i] = float(np.mean([balanced_accuracy(
-            y["train"][folds == f],
-            proba(fit_linear(X[folds != f], y["train"][folds != f], K), X[folds == f]).argmax(1), K) for f in range(5)]))
+        cv[i] = float(
+            np.mean(
+                [
+                    balanced_accuracy(
+                        y["train"][folds == f],
+                        proba(fit_linear(X[folds != f], y["train"][folds != f], K), X[folds == f]).argmax(1),
+                        K,
+                    )
+                    for f in range(5)
+                ]
+            )
+        )
         log(f"gate layer {i + 1:2d}: cross-validated balanced accuracy {100 * cv[i]:.2f} %")
     layer = max(cv, key=cv.get)
     gate = fit_linear(stacked("train", layer), y["train"], K)
@@ -104,7 +115,7 @@ for s, p in gate_prob.items():
     log(f"gate {s}: accuracy {100 * gate_info[s]['acc']:.2f} % balanced {100 * gate_info[s]['balanced']:.2f} %")
     start = 0
     for d in D:
-        part = p[start:start + len(REFS[(d, s)])]
+        part = p[start : start + len(REFS[(d, s)])]
         ROUTE[(d, s)], CONFIDENCE[(d, s)] = [D[c] for c in part.argmax(1)], part.max(1)
         start += len(part)
 json.dump(gate_info, open(OUT / "router.json", "w"), indent=1)
@@ -134,14 +145,20 @@ _decoder = {}
 
 def _decode(task):
     from pyctcdecode import build_ctcdecoder
+
     key, clips = task
     model, d, split, lm, alpha, beta = key
     if (lm, alpha, beta) not in _decoder:
         _decoder.clear()
-        _decoder[(lm, alpha, beta)] = build_ctcdecoder(vocab.decoder_labels, kenlm_model_path=LM[lm], alpha=alpha, beta=beta)
+        _decoder[(lm, alpha, beta)] = build_ctcdecoder(
+            vocab.decoder_labels, kenlm_model_path=LM[lm], alpha=alpha, beta=beta
+        )
     dec = _decoder[(lm, alpha, beta)]
-    return key, clips, [labels.from_decoder(dec.decode(vocab.dense(*SPARSE[(model, d, split)][i]), beam_width=64))
-                        for i in clips]
+    return (
+        key,
+        clips,
+        [labels.from_decoder(dec.decode(vocab.dense(*SPARSE[(model, d, split)][i]), beam_width=64)) for i in clips],
+    )
 
 
 MEMO_FILE = eval_dir(FAM["cache"]) / f"decoded_{args.family.removesuffix('_wer').removesuffix('_cer')}.pkl"
@@ -162,10 +179,10 @@ def decode(jobs):
     tasks = []
     for key, clips in jobs:
         todo = [i for i in clips if i not in MEMO.get(key, {})]
-        tasks += [(key, todo[s:s + 8]) for s in range(0, len(todo), 8)]
+        tasks += [(key, todo[s : s + 8]) for s in range(0, len(todo), 8)]
     if not tasks:
         return
-    tasks.sort(key=lambda t: t[0][3:])      # same LM settings together, so workers can reuse their decoder
+    tasks.sort(key=lambda t: t[0][3:])  # same LM settings together, so workers can reuse their decoder
     with mp.get_context("fork").Pool(args.workers) as pool:
         for key, clips, texts in pool.imap_unordered(_decode, tasks, chunksize=4):
             MEMO.setdefault(key, {}).update(zip(clips, texts))
@@ -201,7 +218,9 @@ def tune(arm, where, grid, model_of, dialects, lm):
         decode([everything(model_of(d), d, "dev", lm, ab) for d in dialects for ab in todo])
         for ab in todo:
             res[ab] = score(refs, [h for d in dialects for h in lm_texts(model_of(d), d, "dev", lm, ab)])
-            GRID.append({"arm": arm, "dialect": where, "alpha": ab[0], "beta": ab[1], "cer": res[ab][0], "wer": res[ab][1]})
+            GRID.append(
+                {"arm": arm, "dialect": where, "alpha": ab[0], "beta": ab[1], "cer": res[ab][0], "wer": res[ab][1]}
+            )
         a, b = min(res, key=lambda k: res[k][::-1] if TUNE_ON == "wer" else res[k])
         grew = False
         if a == A[-1] and a + (A[-1] - A[-2]) <= ALPHA_MAX:
@@ -218,7 +237,9 @@ def tune(arm, where, grid, model_of, dialects, lm):
             grew = True
         if not grew:
             break
-    log(f"{arm} {where}: alpha {a} beta {b}, dev CER {res[(a, b)][0]:.2f} WER {res[(a, b)][1]:.2f} ({len(res)} settings)")
+    log(
+        f"{arm} {where}: alpha {a} beta {b}, dev CER {res[(a, b)][0]:.2f} WER {res[(a, b)][1]:.2f} ({len(res)} settings)"
+    )
     return a, b
 
 
@@ -240,8 +261,11 @@ def reused(section, model, key, is_expert=False):
 
 
 L2 = {d: reused("L2", d, "{}", True) or tune("L2 experts", d, WIDE, EXPERT.get, [d], d) for d in D}
-L2_POOLED = {(m, d): reused("L2_pooled", m, "{}|" + d) or tune(f"L2 {m}", d, SMALL, lambda _, m=m: m, [d], d)
-             for m in POOLED for d in D}
+L2_POOLED = {
+    (m, d): reused("L2_pooled", m, "{}|" + d) or tune(f"L2 {m}", d, SMALL, lambda _, m=m: m, [d], d)
+    for m in POOLED
+    for d in D
+}
 L1 = {m: reused("L1", m, "{}") or tune(f"L1 {m}", "all", SMALL, lambda _, m=m: m, D, "pool") for m in BASE + POOLED}
 L1["experts"] = reused("L1", "experts", "{}", True) or tune("L1 experts", "all", SMALL, EXPERT.get, D, "pool")
 
@@ -259,8 +283,20 @@ for tau in (0.0, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99, 1.01):
     if best is None or c < best:
         best, TAU = c, tau
 json.dump(GRID, open(OUT / "lm_grid_dev.json", "w"), indent=1)
-json.dump({"gate": {"tau": TAU, "fallback": FALLBACK}, "L2": L2, "L2_pooled": {"|".join(k): v for k, v in L2_POOLED.items()},
-           "L1": L1, "router": gate_info, "beam": 64, "lm_order": 6}, open(OUT / "frozen_configs.json", "w"), indent=1)
+json.dump(
+    {
+        "gate": {"tau": TAU, "fallback": FALLBACK},
+        "L2": L2,
+        "L2_pooled": {"|".join(k): v for k, v in L2_POOLED.items()},
+        "L1": L1,
+        "router": gate_info,
+        "beam": 64,
+        "lm_order": 6,
+    },
+    open(OUT / "frozen_configs.json", "w"),
+    indent=1,
+)
+
 
 # ---------------------------------------------------------------- systems, settings now fixed
 def plan(split, acoustic, lm):
@@ -291,19 +327,35 @@ def system_texts(split, acoustic, lm):
             if name:
                 need.setdefault((model, d, split, name, *ab), []).append(i)
     decode(list(need.items()))
-    return {d: [MEMO[(m, d, split, name, *ab)][i] if name else GREEDY[(m, d, split)][i]
-                for i, (m, name, ab) in enumerate(p[d])] for d in D}
+    return {
+        d: [
+            MEMO[(m, d, split, name, *ab)][i] if name else GREEDY[(m, d, split)][i]
+            for i, (m, name, ab) in enumerate(p[d])
+        ]
+        for d in D
+    }
 
 
 FULL = "experts LEARNED + dialect LM (L2) [full system]"
 GATED = f"experts CONFIDENCE-GATED (tau={TAU}, fallback {FALLBACK})"
-SYSTEMS = [(f"{b} (zero-shot) greedy", b, None) for b in BASE] + [(f"{b} (zero-shot) + pooled LM (L1)", b, "L1") for b in BASE]
+SYSTEMS = [(f"{b} (zero-shot) greedy", b, None) for b in BASE] + [
+    (f"{b} (zero-shot) + pooled LM (L1)", b, "L1") for b in BASE
+]
 for m in POOLED:
-    SYSTEMS += [(f"{m} greedy", m, None), (f"{m} + pooled LM (L1)", m, "L1"),
-                (f"{m} + routed dialect LM (LM-only routing)", m, "L2")]
-SYSTEMS += [("experts ORACLE greedy", "oracle", None), ("experts LEARNED greedy", "learned", None),
-            ("experts ORACLE + pooled LM (L1)", "oracle", "L1"), ("experts ORACLE + dialect LM (L2)", "oracle", "L2"),
-            (FULL, "learned", "L2"), (f"{GATED} greedy", "gated", None), (f"{GATED} + dialect LM (L2)", "gated", "L2")]
+    SYSTEMS += [
+        (f"{m} greedy", m, None),
+        (f"{m} + pooled LM (L1)", m, "L1"),
+        (f"{m} + routed dialect LM (LM-only routing)", m, "L2"),
+    ]
+SYSTEMS += [
+    ("experts ORACLE greedy", "oracle", None),
+    ("experts LEARNED greedy", "learned", None),
+    ("experts ORACLE + pooled LM (L1)", "oracle", "L1"),
+    ("experts ORACLE + dialect LM (L2)", "oracle", "L2"),
+    (FULL, "learned", "L2"),
+    (f"{GATED} greedy", "gated", None),
+    (f"{GATED} + dialect LM (L2)", "gated", "L2"),
+]
 results, stats = [], {}
 hyp_file = open(OUT / "test_hyps.jsonl", "w", encoding="utf-8")
 for split in ("dev", "test"):
@@ -318,12 +370,18 @@ for split in ("dev", "test"):
         row["macro_cer"] = round(float(np.mean([row[f"{d}_cer"] for d in D])), 2)
         row["macro_wer"] = round(float(np.mean([row[f"{d}_wer"] for d in D])), 2)
         results.append(row)
-        log(f"{name:<62} " + " ".join(f"{row[f'{d}_cer']:6.2f}" for d in D) + f" | all {row['all_cer']:6.2f} / {row['all_wer']:6.2f}")
+        log(
+            f"{name:<62} "
+            + " ".join(f"{row[f'{d}_cer']:6.2f}" for d in D)
+            + f" | all {row['all_cer']:6.2f} / {row['all_wer']:6.2f}"
+        )
         if split == "test":
             stats[name] = {d: utt_stats(REFS[(d, split)], H[d]) for d in D}
             for d in D:
                 for r, h in zip(REFS[(d, split)], H[d]):
-                    hyp_file.write(json.dumps({"system": name, "dialect": d, "ref": r, "hyp": h}, ensure_ascii=False) + "\n")
+                    hyp_file.write(
+                        json.dumps({"system": name, "dialect": d, "ref": r, "hyp": h}, ensure_ascii=False) + "\n"
+                    )
 hyp_file.close()
 json.dump(results, open(OUT / "systems.json", "w"), indent=1)
 
@@ -333,19 +391,38 @@ PAIRS += [("experts ORACLE greedy", f"{m} greedy") for m in POOLED]
 PAIRS += [("experts LEARNED greedy", f"{m} greedy") for m in POOLED]
 PAIRS += [(FULL, f"{m} + pooled LM (L1)") for m in POOLED]
 PAIRS += [(FULL, f"{m} + routed dialect LM (LM-only routing)") for m in POOLED]
-PAIRS += [("experts ORACLE + dialect LM (L2)", "experts ORACLE + pooled LM (L1)"), (FULL, "experts ORACLE + dialect LM (L2)"),
-          (f"{GATED} + dialect LM (L2)", FULL), (f"{GATED} + dialect LM (L2)", f"{FALLBACK} + routed dialect LM (LM-only routing)")]
+PAIRS += [
+    ("experts ORACLE + dialect LM (L2)", "experts ORACLE + pooled LM (L1)"),
+    (FULL, "experts ORACLE + dialect LM (L2)"),
+    (f"{GATED} + dialect LM (L2)", FULL),
+    (f"{GATED} + dialect LM (L2)", f"{FALLBACK} + routed dialect LM (LM-only routing)"),
+]
 if {"rs12full", "pool5_15k"} <= set(POOLED):
-    PAIRS += [("pool5_15k + pooled LM (L1)", "rs12full + pooled LM (L1)"), ("pool5_15k greedy", "rs12full greedy"),
-              ("pool5_15k + routed dialect LM (LM-only routing)", "rs12full + pooled LM (L1)")]
+    PAIRS += [
+        ("pool5_15k + pooled LM (L1)", "rs12full + pooled LM (L1)"),
+        ("pool5_15k greedy", "rs12full greedy"),
+        ("pool5_15k + routed dialect LM (LM-only routing)", "rs12full + pooled LM (L1)"),
+    ]
 rows = []
 for a, b in PAIRS:
     for scope in D + ["all"]:
         pair = [(stats[a][d], stats[b][d]) for d in (D if scope == "all" else [scope])]
         lo, hi, p = paired_bootstrap(pair)
         wlo, whi, _ = paired_bootstrap(pair, metric="wer")
-        rows.append({"A": a, "B": b, "scope": scope, "dCER_lo": round(lo, 2), "dCER_hi": round(hi, 2),
-                     "p_A_not_better": round(p, 4), "dWER_lo": round(wlo, 2), "dWER_hi": round(whi, 2)})
-    log(f"{a} minus {b}: CER [{rows[-1]['dCER_lo']:+.2f}, {rows[-1]['dCER_hi']:+.2f}] WER [{rows[-1]['dWER_lo']:+.2f}, {rows[-1]['dWER_hi']:+.2f}]")
+        rows.append(
+            {
+                "A": a,
+                "B": b,
+                "scope": scope,
+                "dCER_lo": round(lo, 2),
+                "dCER_hi": round(hi, 2),
+                "p_A_not_better": round(p, 4),
+                "dWER_lo": round(wlo, 2),
+                "dWER_hi": round(whi, 2),
+            }
+        )
+    log(
+        f"{a} minus {b}: CER [{rows[-1]['dCER_lo']:+.2f}, {rows[-1]['dCER_hi']:+.2f}] WER [{rows[-1]['dWER_lo']:+.2f}, {rows[-1]['dWER_hi']:+.2f}]"
+    )
 json.dump(rows, open(OUT / "bootstrap_test.json", "w"), indent=1)
 save_memo()

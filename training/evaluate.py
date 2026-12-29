@@ -4,6 +4,7 @@
 
 The choice of checkpoint everywhere else (lowest dev WER, ties by dev CER) reads the file written here.
 """
+
 import argparse
 import json
 import re
@@ -39,8 +40,16 @@ def main():
         for name, items in sets.items():
             refs = [t for t, _ in items]
             hyps = [labels.greedy(*x) for x in acoustic.score_clips(model, items)]
-            rows.append({"adapter": f.name, "set": name, "n": len(refs), "cer": round(100 * jiwer.cer(refs, hyps), 2),
-                         "wer": round(100 * jiwer.wer(refs, hyps), 2), "empty": sum(1 for h in hyps if not h)})
+            rows.append(
+                {
+                    "adapter": f.name,
+                    "set": name,
+                    "n": len(refs),
+                    "cer": round(100 * jiwer.cer(refs, hyps), 2),
+                    "wer": round(100 * jiwer.wer(refs, hyps), 2),
+                    "empty": sum(1 for h in hyps if not h),
+                }
+            )
             print(json.dumps(rows[-1]), flush=True)
     json.dump(rows, open(out / f"eval_{run}.json", "w"), indent=1)
 
